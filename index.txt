@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StrengthMap: Find Your LinkedIn Niche | SAK Hashmi</title>
+<meta name="description" content="Free 10-minute StrengthMap assessment by SAK Hashmi: find your entrepreneur type, your top 5 niches, a personal brand statement and a 90-day plan.">
+<meta property="og:title" content="StrengthMap: Find Your LinkedIn Niche | SAK Hashmi">
+<meta property="og:description" content="Answer 16 honest questions and get your entrepreneur type, top 5 niches, brand statement and 90-day plan. Free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sakhi-pk.github.io/Niche-selcetion-4-Linkedin/">
+<meta property="og:image" content="https://sakhi-pk.github.io/Niche-selcetion-4-Linkedin/sak-hashmi.jpg">
+<meta name="theme-color" content="#101C2C">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#101C2C;--gold:#D9AD55;--gold-dark:#B98E37;--ivory:#F7F5EF;--teal:#19B7A5;--slate:#667085;--ink:#202936;
+  --white:#fff;--line:#E4E0D5;--line-strong:#CFC8B6;--gold-soft:#F6EBD3;--teal-soft:#DDF4F1;
+  --ok:#0F8A6E;--err:#B42318;--err-soft:#FEE4E2;--radius:14px
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--ivory);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.display{font-family:'Manrope','Inter',sans-serif;letter-spacing:-.015em}
+a{color:inherit}
+button{font-family:inherit}
+.hidden{display:none!important}
+
+/* TOP BAR */
+.top-bar{width:100%;background:var(--navy);color:var(--ivory);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:100}
+.logo{font-family:'Manrope',sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo b{color:var(--gold)}
+.logo .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);display:inline-block}
+.prog-wrap{flex:1;max-width:320px}
+.prog-track{height:6px;background:rgba(247,245,239,.15);border-radius:99px;overflow:hidden}
+.prog-fill{height:6px;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px;transition:width .4s ease;width:0}
+.prog-label{font-size:11px;color:rgba(247,245,239,.7);margin-top:4px;text-align:right}
+
+/* WELCOME */
+.wrap{width:100%;max-width:660px;padding:0 20px}
+.welcome{padding-bottom:56px}
+.welcome-top{background:var(--navy);color:var(--ivory);border-radius:0 0 28px 28px;padding:36px 26px 40px;text-align:center;position:relative;overflow:hidden}
+.welcome-top::after{content:'';position:absolute;inset:auto -60px -80px auto;width:220px;height:220px;border-radius:50%;border:1px solid rgba(217,173,85,.25)}
+.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);margin:0 auto 12px;display:block;background:#1c2a3d}
+.founder-name{font-family:'Manrope',sans-serif;font-weight:800;font-size:18px}
+.founder-title{font-size:13px;color:rgba(247,245,239,.75)}
+.founder-orgs{font-size:12px;color:var(--gold);margin:2px 0 18px}
+.welcome-top h1{font-size:clamp(24px,5.4vw,32px);line-height:1.2;font-weight:800;margin-bottom:10px}
+.welcome-top h1 span{color:var(--gold)}
+.welcome-top p{font-size:15px;color:rgba(247,245,239,.82);max-width:460px;margin:0 auto}
+.meta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.chip{font-size:12px;font-weight:600;border:1px solid rgba(217,173,85,.5);color:var(--ivory);border-radius:99px;padding:5px 11px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin-top:18px;box-shadow:0 2px 14px rgba(16,28,44,.05)}
+.card h2{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:12px}
+.get-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.get-list li{font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.get-list li::before{content:'';flex:0 0 18px;height:18px;border-radius:50%;background:var(--teal-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2319B7A5' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat;margin-top:2px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step-num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;font-family:'Manrope',sans-serif}
+.step strong{display:block;font-size:14px;color:var(--navy)}
+.step span{font-size:13px;color:var(--slate)}
+.note{font-size:13px;color:var(--ink);background:var(--gold-soft);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;margin-top:18px}
+.resume{font-size:14px;background:var(--teal-soft);border:1px solid var(--teal);border-radius:12px;padding:12px 14px;margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:12px;font-weight:700;font-size:15px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .12s ease,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:#E3BA67}
+.btn-navy{background:var(--navy);color:var(--ivory)}
+.btn-outline{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-ghost{background:transparent;color:var(--slate);padding:10px 12px;font-weight:600}
+.btn-block{width:100%}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.small-print{font-size:12px;color:var(--slate);text-align:center;margin-top:12px}
+.small-print a{color:var(--navy);font-weight:600}
+
+/* QUESTIONS */
+.qa{padding:26px 20px 120px;display:none}
+.slide{display:none;animation:fadeIn .3s ease}
+.slide.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:12px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.q-num{font-size:12px;color:var(--slate);margin-bottom:10px}
+.q-title{font-family:'Manrope',sans-serif;font-size:clamp(20px,4.6vw,24px);font-weight:800;color:var(--navy);line-height:1.3;margin-bottom:6px}
+.q-sub{font-size:14px;color:var(--slate);margin-bottom:16px}
+.req{font-size:11px;font-weight:700;color:var(--gold-dark);background:var(--gold-soft);padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.opt{font-size:11px;font-weight:600;color:var(--slate);background:#EEF0F3;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.ex-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.ex-card summary{font-size:13px;font-weight:700;color:var(--navy);cursor:pointer;list-style:none}
+.ex-card summary::-webkit-details-marker{display:none}
+.ex-card summary::after{content:' +';color:var(--gold-dark)}
+.ex-card[open] summary::after{content:' −'}
+.ex-item{font-size:13px;color:var(--ink);padding:6px 0 0 12px;border-left:2px solid var(--gold);margin-top:8px}
+.ex-stat{font-size:12px;color:var(--navy);background:var(--teal-soft);border-radius:8px;padding:8px 10px;margin-top:10px}
+textarea,input[type=text],input[type=email]{width:100%;font-family:'Inter',sans-serif;font-size:16px;color:var(--ink);background:var(--white);border:1.5px solid var(--line-strong);border-radius:12px;padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:130px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(25,183,165,.15)}
+.char-hint{font-size:12px;color:var(--slate);margin-top:6px;text-align:right}
+.char-hint.good{color:var(--ok)}
+.field-err{font-size:13px;color:var(--err);background:var(--err-soft);border-radius:8px;padding:8px 10px;margin-top:10px;display:none}
+.field-err.show{display:block}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check-item,.radio-item{display:flex;align-items:center;gap:10px;background:var(--white);border:1.5px solid var(--line);border-radius:12px;padding:12px 12px;font-size:14px;cursor:pointer;transition:border-color .15s,background .15s;user-select:none}
+.check-item input,.radio-item input{accent-color:var(--teal);width:18px;height:18px;flex:0 0 18px}
+.check-item.selected,.radio-item.selected{border-color:var(--teal);background:var(--teal-soft)}
+.check-item.disabled{opacity:.45;cursor:not-allowed}
+.radio-grid{display:grid;gap:8px}
+.limit-note{font-size:12px;color:var(--slate);margin-top:8px}
+.nav-row{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:none;justify-content:center;z-index:90}
+.nav-inner{width:100%;max-width:620px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.nav-row .btn{padding:12px 20px}
+
+/* RESULT GATE + REPORT */
+.gate{text-align:center}
+.gate-icon{width:58px;height:58px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;margin:6px auto 14px;font-size:26px}
+.gate h2{font-size:24px;color:var(--navy);margin-bottom:6px}
+.gate p{color:var(--slate);font-size:14px}
+.form-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:18px;text-align:left}
+.form-card label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin:10px 0 6px}
+.status{font-size:14px;padding:10px 12px;border-radius:10px;margin-top:12px;display:none}
+.status.show{display:block}
+.status.ok{background:var(--teal-soft);color:#0B5E54}
+.status.err{background:var(--err-soft);color:var(--err)}
+.status.info{background:var(--gold-soft);color:var(--ink)}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.report{display:none}
+.report-head{background:var(--navy);color:var(--ivory);border-radius:var(--radius);padding:24px 20px;text-align:center}
+.report-head h2{font-size:22px;margin-bottom:4px}
+.report-head p{font-size:13px;color:rgba(247,245,239,.75)}
+.type-badge{display:inline-block;margin-top:12px;background:var(--gold);color:var(--navy);font-weight:800;font-family:'Manrope',sans-serif;border-radius:99px;padding:6px 14px;font-size:14px}
+.r-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:14px}
+.r-label{font-size:12px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.r-title{font-family:'Manrope',sans-serif;font-size:19px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.r-body{font-size:14px;color:var(--ink)}
+.r-body ul{padding-left:18px;margin:6px 0}
+.r-body li{margin:3px 0}
+.brand-st{font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;color:var(--navy);background:var(--gold-soft);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;margin-top:8px}
+.niche{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.niche:first-child{border:2px solid var(--gold);background:#FFFCF4}
+.niche-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.niche-name{font-weight:700;color:var(--navy);font-size:15px}
+.fit{font-size:12px;font-weight:800;color:var(--navy);background:var(--teal-soft);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.fit-bar{height:6px;background:#EEF0F3;border-radius:99px;margin:8px 0;overflow:hidden}
+.fit-bar div{height:6px;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tag{font-size:11px;font-weight:600;border-radius:99px;padding:3px 9px;background:#EEF0F3;color:var(--ink)}
+.niche-why{font-size:13px;color:var(--slate)}
+.niche-step{font-size:13px;margin-top:6px;color:var(--ink)}
+.month{border-left:3px solid var(--teal);background:var(--ivory);border-radius:0 10px 10px 0;padding:10px 12px;margin-top:10px}
+.month strong{color:var(--navy)}
+.score-grid{display:grid;gap:10px}
+.score-row{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;font-size:13px}
+.score-track{height:8px;background:#EEF0F3;border-radius:99px;overflow:hidden}
+.score-track div{height:8px;border-radius:99px;background:var(--teal);transition:width .8s ease}
+.score-num{font-weight:700;text-align:right;color:var(--navy)}
+.answers{margin-top:14px}
+.answers summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px;padding:12px 0}
+.ans{border-bottom:1px solid var(--line);padding:8px 0}
+.ans-q{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--slate);letter-spacing:.04em}
+.ans-a{font-size:14px}
+.next{background:var(--navy);color:var(--ivory);border-radius:var(--radius);padding:22px 20px;margin-top:18px}
+.next .r-label{color:var(--gold)}
+.next h3{font-size:20px;margin-bottom:6px}
+.next p{font-size:14px;color:rgba(247,245,239,.85)}
+.price{font-family:'Manrope',sans-serif;font-weight:800;font-size:28px;color:var(--gold);margin:10px 0 2px}
+.pay-box{background:rgba(247,245,239,.07);border:1px solid rgba(217,173,85,.4);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px}
+.pay-box div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;flex-wrap:wrap}
+.pay-box span{color:rgba(247,245,239,.7)}
+.pay-box b{color:var(--ivory)}
+.copy-mini{background:none;border:1px solid rgba(217,173,85,.6);color:var(--gold);border-radius:8px;font-size:12px;padding:2px 8px;cursor:pointer;margin-left:6px}
+.next .btn{margin-top:8px}
+.next .fine{font-size:12px;color:rgba(247,245,239,.65);margin-top:10px}
+.upgrade{border-top:1px solid rgba(247,245,239,.15);margin-top:16px;padding-top:14px}
+.more-steps{display:grid;gap:10px;margin-top:14px}
+.more{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.more strong{color:var(--navy);display:block;font-size:15px}
+.more span{color:var(--slate);font-size:13px}
+.actions{display:flex;gap:10px;margin:18px 0 40px;flex-wrap:wrap}
+.actions .btn{flex:1;min-width:180px}
+footer{font-size:12px;color:var(--slate);text-align:center;padding:24px 20px 40px}
+footer a{color:var(--navy);font-weight:600}
+@media(max-width:560px){
+  .get-list,.check-grid{grid-template-columns:1fr}
+  .score-row{grid-template-columns:1fr 54px}
+  .score-row .score-track{grid-column:1 / -1;order:3}
+  .welcome-top{padding:30px 20px 34px}
+  .top-bar{padding:10px 14px}
+  .logo{font-size:13px}
+}
+@media print{.top-bar,.nav-row,.actions,.next .btn,.more .btn,footer{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="logo"><span class="dot"></span><span><b>SAK HASHMI</b> · StrengthMap</span></div>
+  <div class="prog-wrap hidden" id="prog-wrap">
+    <div class="prog-track"><div class="prog-fill" id="prog"></div></div>
+    <div class="prog-label" id="prog-label">0 of 16 answered</div>
+  </div>
+</div>
+
+<!-- WELCOME -->
+<main class="wrap welcome" id="welcome">
+  <section class="welcome-top">
+    <img class="avatar" src="sak-hashmi.jpg" alt="SAK Hashmi" width="96" height="96" onerror="this.style.display='none'">
+    <div class="founder-name">SAK Hashmi</div>
+    <div class="founder-title">Director of Training &amp; Business Development</div>
+    <div class="founder-orgs">SAK Coaching · Tecno Zone Softwares</div>
+    <h1>Find the <span>niche that fits your real strengths</span> before you build anything</h1>
+    <p>Most people pick a niche by guessing. StrengthMap reads your motivations, skills and interests and shows you where to start on LinkedIn.</p>
+    <div class="meta-row"><span class="chip">Free</span><span class="chip">16 questions</span><span class="chip">About 10 minutes</span><span class="chip">Instant report</span></div>
+  </section>
+
+  <div class="resume hidden" id="resume-box">
+    <span>You have an unfinished assessment saved on this device.</span>
+    <span style="display:flex;gap:8px"><button class="btn btn-teal" style="padding:9px 14px;font-size:14px" onclick="resumeAssessment()">Continue</button><button class="btn btn-ghost" onclick="clearSaved()">Start over</button></span>
+  </div>
+
+  <section class="card">
+    <h2>What you get</h2>
+    <ul class="get-list">
+      <li>Your entrepreneur type</li>
+      <li>Top 5 niches, ranked by fit</li>
+      <li>A personal brand statement</li>
+      <li>Your skill gaps for that niche</li>
+      <li>A 90-day action plan</li>
+      <li>A PDF copy to keep</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><strong>Answer 16 questions</strong><span>About you, your strengths, interests, fit and vision. Your answers save on this device as you go.</span></div></div>
+      <div class="step"><div class="step-num">2</div><div><strong>See your match</strong><span>Your answers are scored against 12 niches and 7 entrepreneur types.</span></div></div>
+      <div class="step"><div class="step-num">3</div><div><strong>Get your report</strong><span>Read it on screen, save it as a PDF, and get a copy by email.</span></div></div>
+    </div>
+  </section>
+
+  <div class="note"><strong>Before you start:</strong> answer honestly, in your own words. Short, blank or copy-pasted answers give you a weak report, so each written answer needs at least a full sentence.</div>
+
+  <div style="margin-top:20px"><button class="btn btn-gold btn-block" onclick="startAssessment()" style="font-size:16px;padding:16px">Start my free assessment →</button></div>
+  <div class="small-print">Free assessment by <a href="https://www.linkedin.com/in/sakcoaching" target="_blank" rel="noopener">SAK Hashmi</a> · SAK Coaching &amp; Tecno Zone Softwares</div>
+</main>
+
+<!-- QUESTIONS -->
+<main class="wrap qa" id="qa">
+  <div class="slide" data-id="0" data-req="text">
+    <div class="eyebrow">Section 1 · About you</div><div class="q-num">Question 1 of 16</div>
+    <div class="q-title">Why do you want to become successful in life? <span class="req">Required</span></div>
+    <div class="q-sub">Be specific. The clearer your reason, the more useful your report.</div>
+    <details class="ex-card"><summary>See examples</summary>
+      <div class="ex-item">I want to pay off my parents' mortgage and give my family financial security within 3 years.</div>
+      <div class="ex-item">I want to build a training business so I never have to depend on a single employer again.</div>
+      <div class="ex-item">I want to create impact by teaching 10,000 people how to use AI tools in their careers.</div>
+    </details>
+    <textarea id="a0" placeholder="Share your honest reason..."></textarea>
+    <div class="char-hint" data-for="a0"></div>
+  </div>
+  <div class="slide" data-id="1" data-req="text">
+    <div class="eyebrow">Section 1 · About you</div><div class="q-num">Question 2 of 16</div>
+    <div class="q-title">Why do you want to become an entrepreneur? <span class="req">Required</span></div>
+    <div class="q-sub">What excites you most about building something of your own?</div>
+    <details class="ex-card"><summary>See examples</summary>
+      <div class="ex-item">I want freedom over my schedule. I hate being told when to come and go.</div>
+      <div class="ex-item">I want to build something that grows even when I'm sleeping: passive income and scale.</div>
+      <div class="ex-item">I'm excited by solving a real problem and being directly rewarded for the value I create.</div>
+    </details>
+    <textarea id="a1" placeholder="What draws you to building your own path..."></textarea>
+    <div class="char-hint" data-for="a1"></div>
+  </div>
+  <div class="slide" data-id="2" data-req="text">
+    <div class="eyebrow">Section 1 · About you</div><div class="q-num">Question 3 of 16</div>
+    <div class="q-title">Why now? <span class="req">Required</span></div>
+    <div class="q-sub">What is motivating you to act today instead of waiting another year?</div>
+    <details class="ex-card"><summary>See examples</summary>
+      <div class="ex-item">AI is replacing jobs fast. I need my own income source before my role becomes redundant.</div>
+      <div class="ex-item">I turned 30 this year and realised I've been saying "someday" for too long.</div>
+      <div class="ex-item">I just saw someone younger than me earning PKR 500K/month from LinkedIn. I know I can do this too.</div>
+      <div class="ex-stat"><strong>SAK Hashmi grew from 0 to 557,655 LinkedIn impressions in 12 months, starting from exactly where you are now.</strong></div>
+    </details>
+    <textarea id="a2" placeholder="What has changed that makes this the right moment..."></textarea>
+    <div class="char-hint" data-for="a2"></div>
+  </div>
+  <div class="slide" data-id="3" data-req="none">
+    <div class="eyebrow">Section 1 · About you</div><div class="q-num">Question 4 of 16</div>
+    <div class="q-title">What has stopped you from starting before? <span class="opt">Optional</span></div>
+    <div class="q-sub">Select all that apply.</div>
+    <div class="check-grid" id="cg3">
+      <label class="check-item"><input type="checkbox" value="Lack of confidence"> Lack of confidence</label>
+      <label class="check-item"><input type="checkbox" value="Lack of money"> Lack of money</label>
+      <label class="check-item"><input type="checkbox" value="Lack of skills"> Lack of skills</label>
+      <label class="check-item"><input type="checkbox" value="Fear of failure"> Fear of failure</label>
+      <label class="check-item"><input type="checkbox" value="Fear of judgment"> Fear of judgment</label>
+      <label class="check-item"><input type="checkbox" value="No clear idea"> No clear idea</label>
+      <label class="check-item"><input type="checkbox" value="Family pressure"> Family pressure</label>
+      <label class="check-item"><input type="checkbox" value="Lack of mentorship"> Lack of mentorship</label>
+      <label class="check-item"><input type="checkbox" value="Time constraints"> Time constraints</label>
+      <label class="check-item"><input type="checkbox" value="Other"> Other</label>
+    </div>
+  </div>
+  <div class="slide" data-id="4" data-req="text">
+    <div class="eyebrow">Section 2 · Your strengths</div><div class="q-num">Question 5 of 16</div>
+    <div class="q-title">What activities make you lose track of time? <span class="req">Required</span></div>
+    <div class="q-sub">Hobbies, work tasks or side projects where hours feel like minutes.</div>
+    <textarea id="a4" placeholder="When I'm doing this, time disappears..."></textarea>
+    <div class="char-hint" data-for="a4"></div>
+  </div>
+  <div class="slide" data-id="5" data-req="text">
+    <div class="eyebrow">Section 2 · Your strengths</div><div class="q-num">Question 6 of 16</div>
+    <div class="q-title">What do people usually ask you for help with? <span class="req">Required</span></div>
+    <div class="q-sub">Friends, family, colleagues: what do they come to you for?</div>
+    <textarea id="a5" placeholder="People always come to me when they need help with..."></textarea>
+    <div class="char-hint" data-for="a5"></div>
+  </div>
+  <div class="slide" data-id="6" data-req="skills">
+    <div class="eyebrow">Section 2 · Your strengths</div><div class="q-num">Question 7 of 16</div>
+    <div class="q-title">What are your strongest skills today? <span class="req">Pick 1 to 5</span></div>
+    <div class="q-sub">Choose the skills you could use for a client this week.</div>
+    <div class="check-grid" id="cg6">
+      <label class="check-item"><input type="checkbox" value="Communication"> Communication</label>
+      <label class="check-item"><input type="checkbox" value="Writing"> Writing</label>
+      <label class="check-item"><input type="checkbox" value="Teaching"> Teaching</label>
+      <label class="check-item"><input type="checkbox" value="Sales"> Sales</label>
+      <label class="check-item"><input type="checkbox" value="Public Speaking"> Public Speaking</label>
+      <label class="check-item"><input type="checkbox" value="Technology"> Technology</label>
+      <label class="check-item"><input type="checkbox" value="Design"> Design</label>
+      <label class="check-item"><input type="checkbox" value="Leadership"> Leadership</label>
+      <label class="check-item"><input type="checkbox" value="Research"> Research</label>
+      <label class="check-item"><input type="checkbox" value="Problem Solving"> Problem Solving</label>
+      <label class="check-item"><input type="checkbox" value="Marketing"> Marketing</label>
+      <label class="check-item"><input type="checkbox" value="Social Media"> Social Media</label>
+      <label class="check-item"><input type="checkbox" value="Video Creation"> Video Creation</label>
+      <label class="check-item"><input type="checkbox" value="Networking"> Networking</label>
+      <label class="check-item"><input type="checkbox" value="Organizing"> Organizing</label>
+      <label class="check-item"><input type="checkbox" value="Coaching"> Coaching</label>
+      <label class="check-item"><input type="checkbox" value="Data Analysis"> Data Analysis</label>
+      <label class="check-item"><input type="checkbox" value="Coding"> Coding</label>
+      <label class="check-item"><input type="checkbox" value="Customer Service"> Customer Service</label>
+      <label class="check-item"><input type="checkbox" value="Project Management"> Project Management</label>
+    </div>
+    <div class="limit-note" id="skill-count">0 of 5 selected</div>
+  </div>
+  <div class="slide" data-id="7" data-req="text">
+    <div class="eyebrow">Section 2 · Your strengths</div><div class="q-num">Question 8 of 16</div>
+    <div class="q-title">If money wasn't a concern, what would you spend most of your time doing? <span class="req">Required</span></div>
+    <div class="q-sub">Imagine total freedom. How would you fill your days?</div>
+    <textarea id="a7" placeholder="I would spend my days..."></textarea>
+    <div class="char-hint" data-for="a7"></div>
+  </div>
+  <div class="slide" data-id="8" data-req="none">
+    <div class="eyebrow">Section 3 · Interests &amp; passions</div><div class="q-num">Question 9 of 16</div>
+    <div class="q-title">Which topics do you naturally enjoy learning about? <span class="opt">Recommended</span></div>
+    <div class="q-sub">Select all that apply. These shape your niche ranking.</div>
+    <div class="check-grid" id="cg8">
+      <label class="check-item"><input type="checkbox" value="Business"> Business</label>
+      <label class="check-item"><input type="checkbox" value="Technology"> Technology</label>
+      <label class="check-item"><input type="checkbox" value="AI"> AI</label>
+      <label class="check-item"><input type="checkbox" value="Education"> Education</label>
+      <label class="check-item"><input type="checkbox" value="Health"> Health</label>
+      <label class="check-item"><input type="checkbox" value="Fitness"> Fitness</label>
+      <label class="check-item"><input type="checkbox" value="Psychology"> Psychology</label>
+      <label class="check-item"><input type="checkbox" value="Personal Development"> Personal Development</label>
+      <label class="check-item"><input type="checkbox" value="Marketing"> Marketing</label>
+      <label class="check-item"><input type="checkbox" value="Finance"> Finance</label>
+      <label class="check-item"><input type="checkbox" value="Content Creation"> Content Creation</label>
+      <label class="check-item"><input type="checkbox" value="Design"> Design</label>
+      <label class="check-item"><input type="checkbox" value="Gaming"> Gaming</label>
+      <label class="check-item"><input type="checkbox" value="Travel"> Travel</label>
+      <label class="check-item"><input type="checkbox" value="Productivity"> Productivity</label>
+      <label class="check-item"><input type="checkbox" value="Leadership"> Leadership</label>
+      <label class="check-item"><input type="checkbox" value="E-commerce"> E-commerce</label>
+      <label class="check-item"><input type="checkbox" value="Real Estate"> Real Estate</label>
+      <label class="check-item"><input type="checkbox" value="Startups"> Startups</label>
+      <label class="check-item"><input type="checkbox" value="Other"> Other</label>
+    </div>
+  </div>
+  <div class="slide" data-id="9" data-req="none">
+    <div class="eyebrow">Section 3 · Interests &amp; passions</div><div class="q-num">Question 10 of 16</div>
+    <div class="q-title">What creators, books or podcasts do you follow? <span class="opt">Optional</span></div>
+    <div class="q-sub">YouTube channels, people, books or podcasts you return to regularly.</div>
+    <textarea id="a9" placeholder="I regularly follow..."></textarea>
+  </div>
+  <div class="slide" data-id="10" data-req="none">
+    <div class="eyebrow">Section 3 · Interests &amp; passions</div><div class="q-num">Question 11 of 16</div>
+    <div class="q-title">What kind of problems do you enjoy solving? <span class="opt">Optional</span></div>
+    <div class="q-sub">Challenges that energise you rather than drain you.</div>
+    <textarea id="a10" placeholder="I get energised when I'm solving problems like..."></textarea>
+  </div>
+  <div class="slide" data-id="11" data-req="radio">
+    <div class="eyebrow">Section 4 · Entrepreneurial fit</div><div class="q-num">Question 12 of 16</div>
+    <div class="q-title">Which statement sounds most like you? <span class="req">Required</span></div>
+    <div class="q-sub">Choose the one that fits you best.</div>
+    <div class="radio-grid" id="rg11">
+      <label class="radio-item"><input type="radio" name="r11" value="Creator"> <span>I love creating things</span></label>
+      <label class="radio-item"><input type="radio" name="r11" value="Seller"> <span>I love selling things</span></label>
+      <label class="radio-item"><input type="radio" name="r11" value="Educator"> <span>I love teaching people</span></label>
+      <label class="radio-item"><input type="radio" name="r11" value="Leader"> <span>I love managing teams</span></label>
+      <label class="radio-item"><input type="radio" name="r11" value="Analyst"> <span>I love analysing data</span></label>
+      <label class="radio-item"><input type="radio" name="r11" value="Helper"> <span>I love helping people</span></label>
+      <label class="radio-item"><input type="radio" name="r11" value="Builder"> <span>I love building systems</span></label>
+    </div>
+  </div>
+  <div class="slide" data-id="12" data-req="text">
+    <div class="eyebrow">Section 4 · Entrepreneurial fit</div><div class="q-num">Question 13 of 16</div>
+    <div class="q-title">If you could build a business tomorrow, what would it be? <span class="req">Required</span></div>
+    <div class="q-sub">Dream freely, with no limits on money, skills or time.</div>
+    <textarea id="a12" placeholder="My dream business would be..."></textarea>
+    <div class="char-hint" data-for="a12"></div>
+  </div>
+  <div class="slide" data-id="13" data-req="text">
+    <div class="eyebrow">Section 4 · Entrepreneurial fit</div><div class="q-num">Question 14 of 16</div>
+    <div class="q-title">Who would you most like to help? <span class="req">Required</span></div>
+    <div class="q-sub">For example: students, parents, small businesses, startups, professionals, freelancers, creators.</div>
+    <textarea id="a13" placeholder="For example: fresh graduates in Pakistan who want their first remote client"></textarea>
+    <div class="char-hint" data-for="a13"></div>
+  </div>
+  <div class="slide" data-id="14" data-req="text">
+    <div class="eyebrow">Section 5 · Future vision</div><div class="q-num">Question 15 of 16</div>
+    <div class="q-title">Where do you want to be in 5 years? <span class="req">Required</span></div>
+    <div class="q-sub">Describe your ideal lifestyle in as much detail as you can.</div>
+    <textarea id="a14" placeholder="In 5 years I see myself..."></textarea>
+    <div class="char-hint" data-for="a14"></div>
+  </div>
+  <div class="slide" data-id="15" data-req="text">
+    <div class="eyebrow">Section 5 · Future vision</div><div class="q-num">Question 16 of 16</div>
+    <div class="q-title">What would make you feel proud of yourself 10 years from now? <span class="req">Required</span></div>
+    <div class="q-sub">Think legacy, achievement and impact.</div>
+    <textarea id="a15" placeholder="Ten years from now I'd be proud if..."></textarea>
+    <div class="char-hint" data-for="a15"></div>
+  </div>
+
+  <!-- RESULT GATE + REPORT -->
+  <div class="slide" data-id="16" id="result-slide">
+    <div class="gate" id="gate">
+      <div class="gate-icon">★</div>
+      <h2>Assessment complete</h2>
+      <p>Add your name and email to see your report now and get a copy in your inbox.</p>
+      <div class="form-card">
+        <label for="user-name">Full name</label>
+        <input type="text" id="user-name" autocomplete="name" placeholder="Your full name">
+        <label for="user-email">Email</label>
+        <input type="email" id="user-email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+        <label for="user-wa">WhatsApp number <span style="font-weight:400;color:var(--slate)">(optional)</span></label>
+        <input type="text" id="user-wa" autocomplete="tel" inputmode="tel" placeholder="03XX XXXXXXX">
+        <div style="margin-top:14px"><button class="btn btn-gold btn-block" id="generate-btn" onclick="generateAndSend()">Show my report →</button></div>
+        <div class="status" id="status-msg"></div>
+        <div class="small-print">Your report and occasional tips come from SAK Hashmi. No spam, and you can ask to stop at any time.</div>
+      </div>
+      <button class="btn btn-ghost" style="margin-top:8px" onclick="cur=TOTAL-1;updateUI()">← Back to the questions</button>
+    </div>
+    <div class="report" id="report"></div>
+  </div>
+</main>
+
+<div class="nav-row" id="nav-row">
+  <div class="nav-inner">
+    <button class="btn btn-ghost" id="btn-back" onclick="go(-1)">← Back</button>
+    <button class="btn btn-navy" id="btn-next" onclick="go(1)">Next →</button>
+  </div>
+</div>
+
+<footer id="site-footer">StrengthMap by <a href="https://www.linkedin.com/in/sakcoaching" target="_blank" rel="noopener">SAK Hashmi</a> · SAK Coaching &amp; Tecno Zone Softwares · <span style="color:var(--gold-dark)">Building AI-Ready Professionals One Skill at a Time.</span></footer>
+
+<script>
+/* ============ FUNNEL CONFIG: edit here ============ */
+const CONFIG = {
+  // true = nothing is sent anywhere (for previews and testing). Set to false on the live site.
+  PREVIEW_MODE: false,
+
+  SELF_URL: 'https://sakhi-pk.github.io/Niche-selcetion-4-Linkedin/',
+
+  // Lead capture to your inbox. FormSubmit sends one activation email the first time; click "Activate Form" once.
+  // After activating, you can swap your email for the random alias FormSubmit gives you.
+  FORMSUBMIT_ENDPOINT: 'https://formsubmit.co/ajax/ahmed.kabirhashmi@gmail.com',
+
+  // Report copy to the visitor, through EmailJS. In the EmailJS template, the "To Email" must be {{to_email}}.
+  EMAILJS_ENABLED: true,
+  EMAILJS_PUBLIC_KEY: 'oPQHvGTPSQBlv4Zzd',
+  EMAILJS_SERVICE_ID: 'service_jdnbsa9',
+  EMAILJS_TEMPLATE_ID: 'template_e256ewc',
+
+  // LinkedIn Engine OS Playbook offer (confirmed details)
+  PLAYBOOK_NAME: 'LinkedIn Engine OS Playbook',
+  PLAYBOOK_PRICE: 'PKR 999',
+  CALL_PRICE: 'PKR 4,999',
+  EASYPAISA_NAME: 'Syed Ahmed Kabir Hashmi',
+  EASYPAISA_NUMBER: '03313506805',
+  WHATSAPP_INTL: '923132246946',      // payment proof and questions, 0313 2246946
+  WHATSAPP_LOCAL: '0313 2246946',
+  REFUND_POLICY: '7-day refund for verified purchases if the file is inaccessible or materially different from its description.',
+  // Leave empty until a tested checkout page exists; when set, the main button links there.
+  PLAYBOOK_PAGE_URL: '',
+
+  NEWSLETTER_URL: 'https://www.linkedin.com/newsletters/prompt-engineering-first%E2%84%A2-7467926742326861824/',
+  LINKEDIN_URL: 'https://www.linkedin.com/in/sakcoaching'
+};
+/* ================================================= */
+
+const STORE_KEY = 'strengthmap_v2';
+const TOTAL = 16;
+const MIN_WORDS = 4;
+let cur = 0;
+let lastReport = null, currentReportText = '';
+const slides = [...document.querySelectorAll('.slide')];
+
+if (CONFIG.EMAILJS_ENABLED && window.emailjs) { try { emailjs.init(CONFIG.EMAILJS_PUBLIC_KEY); } catch (e) {} }
+
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function $(id){return document.getElementById(id);}
+function words(s){return (s||'').trim().split(/\s+/).filter(Boolean).length;}
+
+/* ---------- quality checks ---------- */
+const JUNK = ['test','testing','na','n/a','no','yes','ok','okay','hi','hello','none','idk','hmm','lol','haha','asdf','qwerty','abc','nothing','dont know',"don't know"];
+function isJunk(val){
+  if(!val) return true;
+  const v = val.trim().toLowerCase().replace(/[^a-z0-9\s']/g,'').trim();
+  if(v.length < 3) return true;
+  if(JUNK.includes(v)) return true;
+  if(/^(.)\1+$/.test(v.replace(/\s/g,''))) return true;
+  if(new Set(v.replace(/\s/g,'')).size <= 3) return true;
+  return false;
+}
+function textOk(val){return !isJunk(val) && words(val) >= MIN_WORDS;}
+
+/* ---------- save and resume ---------- */
+function collect(){
+  const a = {};
+  document.querySelectorAll('textarea').forEach(t=>{ if(t.value.trim()) a[t.id]=t.value.trim(); });
+  ['cg3','cg6','cg8'].forEach(id=>{ const v=[...$(id).querySelectorAll('input:checked')].map(i=>i.value); if(v.length) a[id]=v; });
+  const r = document.querySelector('input[name="r11"]:checked'); if(r) a.r11 = r.value;
+  return a;
+}
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify({cur, a:collect(), name:$('user-name').value, email:$('user-email').value, wa:$('user-wa').value, t:Date.now()})); }catch(e){}
+}
+function loadSaved(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)||'null'); }catch(e){ return null; } }
+function restore(s){
+  if(!s||!s.a) return;
+  Object.entries(s.a).forEach(([k,v])=>{
+    if(/^a\d+$/.test(k) && $(k)) $(k).value = v;
+    if(/^cg\d+$/.test(k)) $(k).querySelectorAll('input').forEach(i=>{ i.checked = v.includes(i.value); });
+    if(k==='r11'){ const r=document.querySelector('input[name="r11"][value="'+v+'"]'); if(r) r.checked=true; }
+  });
+  if(s.name) $('user-name').value=s.name;
+  if(s.email) $('user-email').value=s.email;
+  if(s.wa) $('user-wa').value=s.wa;
+  cur = Math.min(Math.max(0, s.cur||0), TOTAL);
+}
+function clearSaved(){ try{localStorage.removeItem(STORE_KEY);}catch(e){} $('resume-box').classList.add('hidden'); }
+(function initResume(){
+  const s = loadSaved();
+  if(s && s.a && Object.keys(s.a).length) $('resume-box').classList.remove('hidden');
+})();
+
+/* ---------- flow ---------- */
+function showQuiz(){
+  $('welcome').style.display='none';
+  $('qa').style.display='block';
+  $('prog-wrap').classList.remove('hidden');
+  refreshSelections(); updateUI();
+}
+function startAssessment(){ clearSaved(); cur=0; showQuiz(); }
+function resumeAssessment(){ restore(loadSaved()); showQuiz(); }
+
+function answeredCount(){
+  const a = collect(); let n = 0;
+  slides.slice(0,TOTAL).forEach(s=>{
+    const id = s.dataset.id, req = s.dataset.req;
+    if(req==='skills'||id==='3'||id==='8'){ if(a['cg'+id]) n++; }
+    else if(req==='radio'){ if(a.r11) n++; }
+    else if(a['a'+id]) n++;
+  });
+  return n;
+}
+function updateUI(){
+  slides.forEach((s,i)=>s.classList.toggle('active', i===cur));
+  const n = answeredCount();
+  $('prog').style.width = Math.round((cur>=TOTAL?TOTAL:cur)/TOTAL*100)+'%';
+  $('prog-label').textContent = n+' of '+TOTAL+' answered';
+  $('btn-back').style.visibility = cur===0 ? 'hidden' : 'visible';
+  if(cur>=TOTAL){ $('nav-row').style.display='none'; }
+  else { $('nav-row').style.display='flex'; $('btn-next').textContent = cur===TOTAL-1 ? 'Finish ✓' : 'Next →'; }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showErr(slide,msg){
+  let e = slide.querySelector('.field-err');
+  if(!e){ e=document.createElement('div'); e.className='field-err'; e.setAttribute('role','alert'); slide.appendChild(e); }
+  e.textContent = msg; e.classList.add('show');
+}
+function clearErr(slide){ const e=slide.querySelector('.field-err'); if(e) e.classList.remove('show'); }
+function validateSlide(i){
+  const s = slides[i]; if(!s) return true;
+  const req = s.dataset.req, id = s.dataset.id;
+  if(req==='text'){
+    const v = $('a'+id).value;
+    if(!textOk(v)){ showErr(s,'Please answer in at least one full sentence (about '+MIN_WORDS+' words or more). Your report is built from this answer.'); $('a'+id).focus(); return false; }
+  }
+  if(req==='skills'){
+    const c = $('cg6').querySelectorAll('input:checked').length;
+    if(c<1){ showErr(s,'Pick at least 1 skill.'); return false; }
+  }
+  if(req==='radio'){
+    if(!document.querySelector('input[name="r11"]:checked')){ showErr(s,'Pick the statement that fits you best.'); return false; }
+  }
+  clearErr(s); return true;
+}
+function go(dir){
+  if(dir>0 && !validateSlide(cur)) return;
+  cur = Math.max(0, Math.min(TOTAL, cur+dir));
+  save(); updateUI();
+}
+
+/* ---------- inputs ---------- */
+function refreshSelections(){
+  document.querySelectorAll('.check-item,.radio-item').forEach(l=>l.classList.toggle('selected', l.querySelector('input').checked));
+  const c = $('cg6').querySelectorAll('input:checked').length;
+  $('skill-count').textContent = c+' of 5 selected'+(c>=5?' (maximum reached)':'');
+  $('cg6').querySelectorAll('.check-item').forEach(l=>{ const i=l.querySelector('input'); l.classList.toggle('disabled', c>=5 && !i.checked); i.disabled = c>=5 && !i.checked; });
+  document.querySelectorAll('.char-hint').forEach(h=>{
+    const w = words($(h.dataset.for).value);
+    h.textContent = w===0 ? '' : (w<MIN_WORDS ? w+' words · a little more please' : w+' words ✓');
+    h.classList.toggle('good', w>=MIN_WORDS);
+  });
+}
+document.addEventListener('change', e=>{
+  if(e.target.matches('input[type=checkbox],input[type=radio]')){ refreshSelections(); clearErr(e.target.closest('.slide')); save(); updateUI_progressOnly(); }
+});
+document.addEventListener('input', e=>{
+  if(e.target.matches('textarea')){ refreshSelections(); if(textOk(e.target.value)) clearErr(e.target.closest('.slide')); save(); updateUI_progressOnly(); }
+  if(e.target.matches('#user-name,#user-email,#user-wa')) save();
+});
+function updateUI_progressOnly(){ $('prog-label').textContent = answeredCount()+' of '+TOTAL+' answered'; }
+['user-name','user-email','user-wa'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter') generateAndSend(); }));
+
+/* ---------- report engine ---------- */
+const TYPES = {
+  Creator:{label:'Creator',model:'Content creation and digital products',desc:'You are driven by self-expression and originality. You do your best work when you make things that did not exist before: content, products, brands or ideas.'},
+  Educator:{label:'Educator',model:'Coaching and course creation',desc:'You are a natural teacher. You get real satisfaction from helping others understand hard topics, and you can turn what you know into a learning path.'},
+  Seller:{label:'Consultant',model:'Consulting and agency services',desc:'You can persuade, connect and close. You understand what people need and can explain value clearly, which turns conversations into clients.'},
+  Helper:{label:'Coach',model:'Coaching and freelancing',desc:'You are empathetic and service-minded. You find meaning in solving other people\'s problems and guiding them to a breakthrough.'},
+  Builder:{label:'Builder',model:'SaaS, automation and agency work',desc:'You love systems, processes and solutions that scale. You think in frameworks and enjoy making things run without you.'},
+  Leader:{label:'Leader',model:'Agency and community building',desc:'You organise and motivate. You see the big picture and get people moving toward it.'},
+  Analyst:{label:'Analyst',model:'Consulting and data services',desc:'You turn information into decisions. You spot patterns others miss and enjoy solving complex problems with logic.'}
+};
+const NICHES = [
+  {id:'ai',name:'AI Tools & Automation Consulting',outcome:'save hours every week with practical AI and automation',topics:['AI','Technology','Business','Productivity'],skills:['Technology','Problem Solving','Coding','Research'],kw:['ai','chatgpt','automation','automate','claude','gemini','tools','workflow','zapier','prompt'],types:['Builder','Analyst'],income:'$3,000–$15,000/mo',diff:'Intermediate',step:'Pick one AI tool (ChatGPT, Claude, Zapier) and post a short tutorial or case study on LinkedIn this week.',gap:['Technology','Research','Writing']},
+  {id:'brand',name:'Personal Branding & LinkedIn Growth',outcome:'get found and chosen on LinkedIn',topics:['Marketing','Content Creation','Personal Development','Business'],skills:['Writing','Social Media','Communication','Marketing'],kw:['linkedin','brand','branding','content','post','profile','audience','followers','personal brand','writing'],types:['Creator','Helper','Seller'],income:'$2,000–$10,000/mo',diff:'Beginner',step:'Rewrite your LinkedIn headline around this niche today and publish your first post this week.',gap:['Writing','Social Media','Networking']},
+  {id:'agency',name:'Freelance Digital Marketing Agency',outcome:'win more customers online',topics:['Marketing','Business','E-commerce','Startups'],skills:['Marketing','Social Media','Communication','Sales'],kw:['marketing','ads','agency','clients','seo','social media','campaign','leads','facebook','instagram'],types:['Seller','Leader'],income:'$2,500–$12,000/mo',diff:'Intermediate',step:'Offer a free 30-minute marketing audit to 5 local businesses this week.',gap:['Sales','Marketing','Networking']},
+  {id:'edu',name:'Online Education & Course Creation',outcome:'learn a valuable skill faster',topics:['Education','Personal Development','Business','Psychology'],skills:['Teaching','Writing','Communication','Public Speaking'],kw:['teach','teaching','course','students','train','training','classes','education','explain','mentor'],types:['Educator','Helper'],income:'$1,500–$20,000/mo',diff:'Beginner',step:'Outline a 5-module beginner course on your strongest skill and share the outline on LinkedIn today.',gap:['Teaching','Public Speaking','Video Creation']},
+  {id:'health',name:'Health & Wellness Coaching',outcome:'build healthier habits that last',topics:['Health','Fitness','Psychology','Personal Development'],skills:['Coaching','Communication','Teaching','Customer Service'],kw:['health','fitness','wellness','gym','diet','nutrition','mental','habits','yoga','exercise'],types:['Helper','Educator'],income:'$2,000–$8,000/mo',diff:'Beginner',step:'Take a free course on Coursera or Alison and offer 3 free discovery calls this week.',gap:['Coaching','Communication','Social Media']},
+  {id:'ecom',name:'E-commerce & Online Store',outcome:'sell products online profitably',topics:['E-commerce','Business','Marketing','Finance'],skills:['Marketing','Social Media','Sales','Research'],kw:['store','shop','ecommerce','e-commerce','products','dropshipping','daraz','amazon','shopify','selling'],types:['Seller','Builder'],income:'$1,000–$25,000/mo',diff:'Intermediate',step:'Research 3 product ideas today and test demand with a simple post or poll before you buy any stock.',gap:['Research','Marketing','Data Analysis']},
+  {id:'dev',name:'Tech Freelancing (Web & App Development)',outcome:'launch websites and apps that work',topics:['Technology','AI','Startups','Business'],skills:['Coding','Technology','Problem Solving','Project Management'],kw:['code','coding','developer','app','apps','website','web','software','programming','python','android'],types:['Builder','Analyst'],income:'$3,000–$20,000/mo',diff:'Advanced',step:'Put 2 or 3 sample projects on GitHub and apply to 5 relevant jobs on Upwork or LinkedIn this week.',gap:['Coding','Project Management','Communication']},
+  {id:'biz',name:'Business & Productivity Coaching',outcome:'run their work and business with less stress',topics:['Business','Productivity','Leadership','Personal Development'],skills:['Coaching','Leadership','Problem Solving','Communication'],kw:['business','productivity','owners','entrepreneurs','startup','systems','growth','planning','strategy','organize'],types:['Helper','Leader','Educator'],income:'$2,000–$12,000/mo',diff:'Beginner',step:'Post your top 3 productivity tips on LinkedIn and invite readers to a free 15-minute call.',gap:['Coaching','Sales','Public Speaking']},
+  {id:'design',name:'Graphic Design & Visual Branding',outcome:'look professional and consistent everywhere',topics:['Design','Content Creation','Marketing','Business'],skills:['Design','Social Media','Marketing','Video Creation'],kw:['design','canva','figma','logo','graphics','visual','illustration','creative','art','branding'],types:['Creator'],income:'$1,500–$8,000/mo',diff:'Beginner',step:'Create 3 sample brand identity projects in Canva or Figma and post them today.',gap:['Design','Marketing','Sales']},
+  {id:'fin',name:'Finance & Investment Education',outcome:'understand and manage their money',topics:['Finance','Business','Personal Development','Real Estate'],skills:['Research','Data Analysis','Writing','Teaching'],kw:['finance','money','investing','investment','stocks','budget','savings','accounting','real estate','wealth'],types:['Analyst','Educator'],income:'$2,000–$15,000/mo',diff:'Intermediate',step:'Start a weekly LinkedIn post sharing one clear money tip, beginning this Friday.',gap:['Research','Writing','Data Analysis']},
+  {id:'video',name:'Video Content & YouTube Growth',outcome:'grow an audience with video',topics:['Content Creation','Personal Development','Marketing','Education'],skills:['Video Creation','Communication','Social Media','Teaching'],kw:['video','youtube','editing','reels','tiktok','camera','vlog','podcast','filming','shorts'],types:['Creator','Educator'],income:'$500–$30,000/mo',diff:'Beginner',step:'Record and post your first short video, under 5 minutes, on a topic you know well.',gap:['Video Creation','Public Speaking','Social Media']},
+  {id:'lead',name:'Leadership & Team Building Consulting',outcome:'build stronger teams and clearer management',topics:['Leadership','Business','Psychology','Personal Development'],skills:['Leadership','Communication','Coaching','Project Management'],kw:['team','teams','leadership','leader','manage','management','culture','hr','people','organisation'],types:['Leader','Helper'],income:'$3,000–$18,000/mo',diff:'Advanced',step:'Write a LinkedIn post about a leadership lesson you have learned and invite companies to connect.',gap:['Leadership','Public Speaking','Networking']}
+];
+
+function cleanAudience(raw){
+  let s = (raw||'').trim().replace(/\s+/g,' ');
+  s = s.replace(/^(i\s+)?(would\s+(really\s+)?(like|love)|i'?d\s+(like|love)|want|wish|hope|love|like)\s+to\s+help\s+/i,'')
+       .replace(/^(i\s+)?(want|wish|would like)\s+to\s+(work\s+with|serve|support)\s+/i,'')
+       .replace(/^(help(ing)?|to help)\s+/i,'');
+  s = s.split(/[.!?;\n]/)[0];
+  s = s.split(/\s+(?:who|which|that|so that|so|because|to|grow|get|start|build|become|find|learn|achieve|improve|make|earn|with)\s+/i)[0];
+  const w = s.split(' ').filter(Boolean);
+  if(w.length > 9) s = w.slice(0,9).join(' ');
+  s = s.replace(/[,:\-–\s]+$/,'');
+  if(!s || s.length < 4) return 'aspiring entrepreneurs';
+  return s.charAt(0).toLowerCase() + s.slice(1);
+}
+
+function generateReport(a){
+  const skills = a.cg6||[], interests = a.cg8||[], blockers = a.cg3||[];
+  const typeKey = a.r11 || 'Creator';
+  const eType = TYPES[typeKey] || TYPES.Creator;
+  const free = ['a4','a5','a7','a9','a10','a12','a13'].map(k=>a[k]||'').join(' ').toLowerCase();
+
+  const ranked = NICHES.map((n,idx)=>{
+    const mSkills = n.skills.filter(s=>skills.includes(s));
+    const mTopics = n.topics.filter(t=>interests.includes(t));
+    const mKw = n.kw.filter(k=>new RegExp('\\b'+k.replace(/[-]/g,'\\-')+'\\b').test(free));
+    const typeFit = n.types.includes(typeKey);
+    const score = mSkills.length*3 + mTopics.length*2 + Math.min(mKw.length,3)*2 + (typeFit?4:0);
+    const max = n.skills.length*3 + n.topics.length*2 + 6 + 4;
+    return {...n, idx, mSkills, mTopics, mKw, typeFit, score, fit: Math.round(score/max*100)};
+  }).sort((x,y)=> y.score-x.score || x.idx-y.idx).slice(0,5);
+
+  ranked.forEach(n=>{
+    const parts = [];
+    if(n.mSkills.length) parts.push('your skills in '+n.mSkills.join(' and ').toLowerCase());
+    if(n.mTopics.length) parts.push('your interest in '+n.mTopics.join(', '));
+    if(n.mKw.length) parts.push('what you wrote about '+n.mKw.slice(0,3).join(', '));
+    if(n.typeFit) parts.push('your '+eType.label+' style');
+    n.why = parts.length ? 'Matches '+parts.join('; ')+'.' : 'A possible direction, though few of your answers point here yet.';
+  });
+  const top = ranked[0], second = ranked[1];
+
+  const audience = cleanAudience(a.a13);
+  const method = (top.mSkills.length ? top.mSkills : skills).slice(0,2).join(' and ').toLowerCase() || 'practical, proven methods';
+  const brand1 = 'I help '+audience+' '+top.outcome+' through '+method+'.';
+  const brand2 = eType.label+' · '+top.name+' · Helping '+audience+'.';
+
+  const need = [...new Set([...top.gap, ...(second?second.gap:[])])];
+  const missing = need.filter(s=>!skills.includes(s)).slice(0,4);
+  const have = top.skills.filter(s=>skills.includes(s));
+
+  // Indicators (self-assessment, not measurements)
+  const detail = ['a0','a1','a2','a4','a5','a7','a12','a13','a14','a15'].reduce((t,k)=>t+Math.min(words(a[k]),40),0); // up to 400
+  const clamp = v=>Math.max(20,Math.min(95,Math.round(v)));
+  const scores = {
+    clarity: clamp(35 + top.fit*0.45 + (second ? Math.min(15,(top.score-second.score)*3) : 0)),
+    skill: clamp(30 + have.length*12 + skills.length*4),
+    ready: clamp(70 - blockers.filter(b=>b!=='Other').length*6 + Math.min(20, detail/20)),
+    brand: clamp(40 + (a.a13 && words(a.a13)>=4 ? 15:0) + (skills.some(s=>['Writing','Social Media','Communication','Video Creation'].includes(s)) ? 15:0) + Math.min(15, detail/27)),
+    focus: clamp(top.typeFit ? 80 : 55)
+  };
+
+  const blockerInsight = blockers.length
+    ? 'You said you have been held back by: '+blockers.join(', ').toLowerCase()+'. Your 90-day plan starts small so these do not stop you again.'
+    : 'You did not list anything holding you back. Use that momentum in your first 30 days.';
+
+  const base = {
+    m1:[top.step,'Define your ideal client: '+audience+'.','Update your LinkedIn headline, About section and banner around '+top.name+'.','Study 3 people already succeeding in this niche and note what they post.','Join 2 communities where your ideal clients spend time.'],
+    m2:['Post on LinkedIn 3 times a week about the problems '+audience+' face.','Start 5 real conversations a week with potential clients or partners.','Build a free resource (checklist, template or short guide) to collect leads.','Close your first paid client, student or sale, even a small one.','Ask for a testimonial as soon as you deliver results.'],
+    m3:['Package your service or product with a clear price.','Repeat what worked in month 2 and drop what did not.','Raise your visibility: collaborate with one creator or host one live session.','Track leads, conversations and revenue every week.','Set your goals for months 4 to 6.']
+  };
+  if(typeKey==='Educator'){ base.m2[2]='Teach one free live mini-class to collect leads.'; base.m3[0]='Launch a paid beta of your course to 10 students.'; }
+  if(typeKey==='Builder'){ base.m2[2]='Build one small tool, template or automation and share it free.'; }
+  if(typeKey==='Creator'){ base.m2[0]='Publish 3 pieces of content a week and repurpose the best one.'; }
+
+  return {eType, ranked, scores, brand1, brand2, skills, missing, have, blockerInsight, plan:base, audience, a};
+}
+
+const ANSWER_LABELS = [['a0','Why I want to be successful'],['a1','Why entrepreneurship'],['a2','Why now'],['cg3','What stopped me before'],['a4','Activities I lose time in'],['a5','What people ask me for help with'],['cg6','Strongest skills'],['a7','If money was not a concern'],['cg8','Topics I enjoy'],['a9','Creators and books I follow'],['a10','Problems I enjoy solving'],['r11','What I love most'],['a12','Dream business'],['a13','Who I want to help'],['a14','In 5 years'],['a15','Proud in 10 years']];
+function ansText(v){return Array.isArray(v)?v.join(', '):v;}
+
+function waLink(text){return 'https://wa.me/'+CONFIG.WHATSAPP_INTL+'?text='+encodeURIComponent(text);}
+
+function renderReport(r,name){
+  const {eType,ranked,scores,brand1,brand2,skills,missing,blockerInsight,plan,a} = r;
+  const first = name ? esc(name.split(' ')[0]) : '';
+  const top = ranked[0];
+  const scoreRow = (v,l)=>`<div class="score-row"><div>${l}</div><div class="score-track"><div style="width:${v}%"></div></div><div class="score-num">${v}/100</div></div>`;
+  const nicheCard = (n,i)=>`<div class="niche"><div class="niche-top"><div class="niche-name">${i+1}. ${esc(n.name)}</div><div class="fit">${n.fit}% fit</div></div><div class="fit-bar"><div style="width:${n.fit}%"></div></div><div class="tags"><span class="tag">Income range: ${n.income}</span><span class="tag">Difficulty: ${n.diff}</span></div><div class="niche-why">${esc(n.why)}</div><div class="niche-step"><strong>First step:</strong> ${esc(n.step)}</div></div>`;
+  const month = (t,items)=>`<div class="month"><strong>${t}</strong><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`;
+  const waResult = waLink(`Assalam o Alaikum SAK Hashmi, I took StrengthMap.\nName: ${name}\nType: ${eType.label}\nTop niche: ${top.name} (${top.fit}% fit)\nPlease share one tip for my LinkedIn profile.`);
+  const waPay = waLink(`Assalam o Alaikum SAK Hashmi, I want the ${CONFIG.PLAYBOOK_NAME} (${CONFIG.PLAYBOOK_PRICE}).\nName: ${name}\nMy StrengthMap niche: ${top.name}\nI am sending my Easypaisa payment screenshot here.`);
+  const waCall = waLink(`Assalam o Alaikum SAK Hashmi, I'm interested in the strategy call upgrade (${CONFIG.CALL_PRICE}).\nName: ${name}\nMy StrengthMap niche: ${top.name}`);
+  const buyBtn = CONFIG.PLAYBOOK_PAGE_URL
+    ? `<a class="btn btn-gold btn-block" href="${esc(CONFIG.PLAYBOOK_PAGE_URL)}" target="_blank" rel="noopener">Get the playbook for ${CONFIG.PLAYBOOK_PRICE} →</a>`
+    : `<a class="btn btn-gold btn-block" href="${waPay}" target="_blank" rel="noopener">I've paid: send proof on WhatsApp →</a>`;
+
+  return `
+  <div class="report-head">
+    <h2>Your StrengthMap report${first?', '+first:''}</h2>
+    <p>Based on your 16 answers · ${new Date().toLocaleDateString()}</p>
+    <div class="type-badge">${esc(eType.label)} · ${esc(top.name)}</div>
+  </div>
+
+  <div class="r-card"><div class="r-label">Your entrepreneur type</div><div class="r-title">${esc(eType.label)}</div>
+    <div class="r-body">${esc(eType.desc)}<br><br><strong>Business model that suits you:</strong> ${esc(eType.model)}</div></div>
+
+  <div class="r-card"><div class="r-label">Your top 5 niches</div>
+    <div class="r-body">${ranked.map(nicheCard).join('')}<p style="font-size:12px;color:var(--slate);margin-top:10px">Fit is how closely your answers match each niche. Income ranges are broad illustrations, not guarantees or predictions.</p></div></div>
+
+  <div class="r-card"><div class="r-label">Your personal brand statement</div>
+    <div class="brand-st">"${esc(brand1)}"</div><div class="brand-st">${esc(brand2)}</div>
+    <p style="font-size:12px;color:var(--slate);margin-top:8px">Use the first line in your LinkedIn About section and the second as your headline, then edit them in your own voice.</p></div>
+
+  <div class="r-card"><div class="r-label">Skill gap for ${esc(top.name)}</div>
+    <div class="r-body"><strong>Strengths you already have:</strong><ul>${skills.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+    <strong>Skills to build next:</strong><ul>${missing.length?missing.map(s=>`<li>${esc(s)}</li>`).join(''):'<li>You already cover the core skills for this niche. Focus on visibility and proof.</li>'}</ul>
+    <p style="margin-top:8px"><em>${esc(blockerInsight)}</em></p></div></div>
+
+  <div class="r-card"><div class="r-label">Your 90-day plan</div>
+    ${month('Month 1 · Foundation',plan.m1)}${month('Month 2 · Build',plan.m2)}${month('Month 3 · Launch',plan.m3)}</div>
+
+  <div class="r-card"><div class="r-label">Your scorecard</div>
+    <div class="score-grid">${scoreRow(scores.clarity,'Niche clarity')}${scoreRow(scores.skill,'Skill readiness')}${scoreRow(scores.ready,'Readiness to start')}${scoreRow(scores.brand,'Personal brand')}${scoreRow(scores.focus,'Type and niche fit')}</div>
+    <p style="font-size:12px;color:var(--slate);margin-top:10px">These are indicators calculated from your own answers, not measured results.</p></div>
+
+  <div class="next" id="next-step">
+    <div class="r-label">Your next step</div>
+    <h3>Turn your niche into a LinkedIn profile that brings clients</h3>
+    <p>Knowing your niche is step one. The ${esc(CONFIG.PLAYBOOK_NAME)} shows you how to position your profile, content and outreach for <strong>${esc(top.name)}</strong>.</p>
+    <div class="price">${CONFIG.PLAYBOOK_PRICE}</div>
+    <div class="pay-box">
+      <div><span>Pay by Easypaisa to</span><b>${esc(CONFIG.EASYPAISA_NAME)}</b></div>
+      <div><span>Easypaisa number</span><b>${esc(CONFIG.EASYPAISA_NUMBER)} <button class="copy-mini" onclick="copyText('${CONFIG.EASYPAISA_NUMBER}',this)">Copy</button></b></div>
+      <div><span>Send payment proof on WhatsApp</span><b>${esc(CONFIG.WHATSAPP_LOCAL)}</b></div>
+    </div>
+    ${buyBtn}
+    <div class="fine">You receive the playbook after your payment is verified. ${esc(CONFIG.REFUND_POLICY)}</div>
+    <div class="upgrade"><p><strong>Want it done with you?</strong> Add a one-to-one strategy call for ${CONFIG.CALL_PRICE}.</p>
+      <a class="btn btn-outline btn-block" style="color:var(--gold);border-color:var(--gold)" href="${waCall}" target="_blank" rel="noopener">Ask about the strategy call</a></div>
+  </div>
+
+  <div class="more-steps">
+    <div class="more"><div><strong>Get one free tip on WhatsApp</strong><span>Send your result to SAK Hashmi and get one tip for your profile.</span></div><a class="btn btn-teal" href="${waResult}" target="_blank" rel="noopener">Send my result</a></div>
+    <div class="more"><div><strong>Read Prompt Engineering First</strong><span>SAK Hashmi's LinkedIn newsletter on AI, prompts and growth.</span></div><a class="btn btn-navy" href="${CONFIG.NEWSLETTER_URL}" target="_blank" rel="noopener">Subscribe free</a></div>
+  </div>
+
+  <details class="answers"><summary>Your answers (${ANSWER_LABELS.filter(([k])=>a[k]).length})</summary>
+    ${ANSWER_LABELS.filter(([k])=>a[k]).map(([k,l])=>`<div class="ans"><div class="ans-q">${l}</div><div class="ans-a">${esc(ansText(a[k]))}</div></div>`).join('')}
+  </details>
+
+  <div class="actions">
+    <button class="btn btn-navy" onclick="downloadPDF()">Save as PDF</button>
+    <button class="btn btn-outline" onclick="copyReport(this)">Copy report text</button>
+  </div>`;
+}
+
+function reportText(r,name,email){
+  const s=r.scores, a=r.a;
+  return `STRENGTHMAP REPORT · SAK Hashmi
+Name: ${name}
+Email: ${email}
+Date: ${new Date().toLocaleDateString()}
+
+ENTREPRENEUR TYPE: ${r.eType.label}
+${r.eType.desc}
+Business model that suits you: ${r.eType.model}
+
+TOP 5 NICHES:
+${r.ranked.map((n,i)=>`${i+1}. ${n.name} (${n.fit}% fit)\n   ${n.why}\n   First step: ${n.step}`).join('\n')}
+
+PERSONAL BRAND STATEMENT:
+"${r.brand1}"
+${r.brand2}
+
+SKILL GAP (${r.ranked[0].name}):
+Strengths: ${r.skills.join(', ')}
+Build next: ${r.missing.join(', ')||'Core skills covered'}
+
+90-DAY PLAN:
+Month 1: ${r.plan.m1.join(' | ')}
+Month 2: ${r.plan.m2.join(' | ')}
+Month 3: ${r.plan.m3.join(' | ')}
+
+SCORECARD (indicators from your answers, not measurements):
+Niche clarity ${s.clarity}/100 · Skill readiness ${s.skill}/100 · Readiness to start ${s.ready}/100 · Personal brand ${s.brand}/100 · Type and niche fit ${s.focus}/100
+
+YOUR NEXT STEP:
+${CONFIG.PLAYBOOK_NAME}: ${CONFIG.PLAYBOOK_PRICE}
+Easypaisa: ${CONFIG.EASYPAISA_NAME}, ${CONFIG.EASYPAISA_NUMBER}
+Send payment proof on WhatsApp: ${CONFIG.WHATSAPP_LOCAL}
+You receive the playbook after your payment is verified. ${CONFIG.REFUND_POLICY}
+Strategy call upgrade: ${CONFIG.CALL_PRICE}
+Newsletter, Prompt Engineering First: ${CONFIG.NEWSLETTER_URL}
+
+YOUR ANSWERS:
+${ANSWER_LABELS.filter(([k])=>a[k]).map(([k,l])=>l+': '+ansText(a[k])).join('\n')}
+
+StrengthMap · ${CONFIG.SELF_URL}`;
+}
+
+/* ---------- lead capture + email ---------- */
+async function captureLead(lead){
+  // Always keep a local copy so nothing is lost if the network fails.
+  try{ const q=JSON.parse(localStorage.getItem('strengthmap_leads')||'[]'); q.push(lead); localStorage.setItem('strengthmap_leads',JSON.stringify(q.slice(-5))); }catch(e){}
+  if(CONFIG.PREVIEW_MODE){ console.info('[PREVIEW] lead not sent', lead); return {ok:true, preview:true}; }
+  if(!CONFIG.FORMSUBMIT_ENDPOINT) return {ok:false, reason:'no endpoint'};
+  try{
+    const res = await fetch(CONFIG.FORMSUBMIT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
+      _subject:'New StrengthMap lead: '+lead.name+' · '+lead.top_niche,
+      _template:'table', _captcha:'false', _replyto:lead.email,
+      name:lead.name, email:lead.email, whatsapp:lead.whatsapp||'not given',
+      entrepreneur_type:lead.type, top_niche:lead.top_niche, fit:lead.fit+'%',
+      niches_2_to_5:lead.others, submitted_at:lead.at, report:lead.report
+    })});
+    const j = await res.json().catch(()=>({}));
+    return {ok: res.ok && String(j.success)==='true', reason:j.message||res.status};
+  }catch(e){ return {ok:false, reason:e.message}; }
+}
+async function emailReport(name,email,text){
+  if(CONFIG.PREVIEW_MODE){ console.info('[PREVIEW] report email not sent to', email); return {ok:true, preview:true}; }
+  if(!CONFIG.EMAILJS_ENABLED || !window.emailjs) return {ok:false};
+  try{
+    await emailjs.send(CONFIG.EMAILJS_SERVICE_ID, CONFIG.EMAILJS_TEMPLATE_ID, {
+      to_name:name, to_email:email, user_email:email, from_name:'SAK Hashmi · StrengthMap',
+      reply_to:'ahmed.kabirhashmi@gmail.com', subject:'Your StrengthMap report · SAK Hashmi',
+      message: text.length>9000 ? text.slice(0,9000)+'\n...' : text
+    });
+    return {ok:true};
+  }catch(e){ console.error('EmailJS', e); return {ok:false, reason:(e&&e.text)||String(e)}; }
+}
+
+function setStatus(cls,html){ const s=$('status-msg'); s.className='status show '+cls; s.innerHTML=html; }
+
+async function generateAndSend(){
+  const name=$('user-name').value.trim(), email=$('user-email').value.trim(), wa=$('user-wa').value.trim();
+  if(name.length<2 || isJunk(name)){ setStatus('err','Please enter your full name.'); $('user-name').focus(); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ setStatus('err','Please enter a valid email address.'); $('user-email').focus(); return; }
+  for(let i=0;i<TOTAL;i++){ if(!validateSlide(i)){ cur=i; updateUI(); return; } }
+
+  const btn=$('generate-btn'); btn.disabled=true;
+  setStatus('info','<span class="spinner"></span>Building your report...');
+  const a = collect();
+  const r = generateReport(a); lastReport = r;
+  currentReportText = reportText(r,name,email);
+  save();
+
+  const [lead, mail] = await Promise.all([
+    captureLead({name,email,whatsapp:wa,type:r.eType.label,top_niche:r.ranked[0].name,fit:r.ranked[0].fit,others:r.ranked.slice(1).map(n=>n.name+' ('+n.fit+'%)').join(', '),at:new Date().toISOString(),report:currentReportText.slice(0,6000)}),
+    emailReport(name,email,currentReportText)
+  ]);
+
+  $('gate').style.display='none';
+  const rep=$('report'); rep.style.display='block'; rep.innerHTML=renderReport(r,name);
+  const note=document.createElement('div'); note.className='status show '+(mail.ok?'ok':'info');
+  note.style.marginBottom='12px';
+  note.textContent = mail.preview ? 'Preview mode: nothing was sent. On the live page, a copy of this report goes to '+email+'.'
+    : mail.ok ? 'A copy of this report is on its way to '+email+'. Check your spam folder if you don\'t see it.'
+    : 'We couldn\'t email your report just now. Save it with the PDF button below, or send your result on WhatsApp.';
+  rep.prepend(note);
+  window.scrollTo({top:0,behavior:'smooth'});
+  btn.disabled=false;
+  if(!lead.ok) console.warn('Lead capture failed:', lead.reason);
+}
+
+function copyText(t,btn){ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1500);}).catch(()=>{prompt('Copy this:',t);}); }
+function copyReport(btn){ copyText(currentReportText||'Complete the assessment first.', btn); }
+
+function downloadPDF(){
+  if(!lastReport) return;
+  const r=lastReport, name=$('user-name').value.trim(), email=$('user-email').value.trim();
+  const css=`body{font-family:Arial,sans-serif;color:#202936;max-width:760px;margin:0 auto;padding:28px;font-size:13px;line-height:1.55}
+  h1{font-size:22px;color:#101C2C;margin:0 0 4px}h2{font-size:15px;color:#101C2C;border-bottom:2px solid #D9AD55;padding-bottom:4px;margin:20px 0 8px}
+  .muted{color:#667085}.niche{border:1px solid #E4E0D5;border-radius:8px;padding:10px;margin:8px 0}.brand{background:#F6EBD3;border-left:3px solid #D9AD55;padding:10px;margin:6px 0;font-weight:bold}
+  ul{padding-left:18px}.ans{border-bottom:1px solid #E4E0D5;padding:5px 0}.q{font-size:11px;font-weight:bold;color:#667085;text-transform:uppercase}`;
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>StrengthMap Report · ${esc(name)}</title><style>${css}</style></head><body>
+  <h1>StrengthMap Report</h1><div class="muted">${esc(name)} · ${esc(email)} · ${new Date().toLocaleDateString()} · by SAK Hashmi</div>
+  <h2>Entrepreneur type: ${esc(r.eType.label)}</h2><p>${esc(r.eType.desc)}</p><p><b>Business model that suits you:</b> ${esc(r.eType.model)}</p>
+  <h2>Top 5 niches</h2>${r.ranked.map((n,i)=>`<div class="niche"><b>${i+1}. ${esc(n.name)}</b> · ${n.fit}% fit · ${n.income} · ${n.diff}<br><span class="muted">${esc(n.why)}</span><br><b>First step:</b> ${esc(n.step)}</div>`).join('')}
+  <h2>Personal brand statement</h2><div class="brand">"${esc(r.brand1)}"</div><div class="brand">${esc(r.brand2)}</div>
+  <h2>Skill gap</h2><p><b>Strengths:</b> ${esc(r.skills.join(', '))}<br><b>Build next:</b> ${esc(r.missing.join(', ')||'Core skills covered')}</p><p><i>${esc(r.blockerInsight)}</i></p>
+  <h2>90-day plan</h2>${['m1','m2','m3'].map((m,i)=>`<b>Month ${i+1}</b><ul>${r.plan[m].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
+  <h2>Scorecard</h2><p>Niche clarity ${r.scores.clarity}/100 · Skill readiness ${r.scores.skill}/100 · Readiness to start ${r.scores.ready}/100 · Personal brand ${r.scores.brand}/100 · Type and niche fit ${r.scores.focus}/100<br><span class="muted">Indicators from your own answers, not measurements.</span></p>
+  <h2>Your next step</h2><p><b>${esc(CONFIG.PLAYBOOK_NAME)}: ${CONFIG.PLAYBOOK_PRICE}.</b> Easypaisa: ${esc(CONFIG.EASYPAISA_NAME)}, ${CONFIG.EASYPAISA_NUMBER}. Send payment proof on WhatsApp: ${CONFIG.WHATSAPP_LOCAL}. You receive the playbook after your payment is verified. ${esc(CONFIG.REFUND_POLICY)}<br>Strategy call upgrade: ${CONFIG.CALL_PRICE}.<br>Newsletter, Prompt Engineering First: ${esc(CONFIG.NEWSLETTER_URL)}</p>
+  <h2>Your answers</h2>${ANSWER_LABELS.filter(([k])=>r.a[k]).map(([k,l])=>`<div class="ans"><div class="q">${l}</div>${esc(ansText(r.a[k]))}</div>`).join('')}
+  <p class="muted" style="text-align:center;margin-top:24px">StrengthMap by SAK Hashmi · SAK Coaching &amp; Tecno Zone Softwares</p></body></html>`;
+  const w=window.open('','_blank');
+  if(!w){ window.print(); return; }
+  w.document.write(html); w.document.close(); setTimeout(()=>{try{w.print();}catch(e){}},500);
+}
+</script>
+</body>
+</html>
