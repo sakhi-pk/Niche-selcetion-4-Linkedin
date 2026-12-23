@@ -1,21 +1,21 @@
-# StrengthMap fixes (23 Dec 2026) — ready to publish, not live yet
+# StrengthMap: status and owner actions
 
-Files: index.html (live-ready, PREVIEW_MODE false), sak-hashmi.jpg (photo), preview.html (same page, sends nothing).
-Publish = replace index.html in sakhi-pk/Niche-selcetion-4-Linkedin and add sak-hashmi.jpg. Waits on SAK Hashmi's yes.
+Live page: https://sakhi-pk.github.io/Niche-selcetion-4-Linkedin/
 
-Broken before:
-- Lead + report emails go through EmailJS Gmail service; EmailJS warned on 27 Nov it failed 3+ times in a row. No submission email since 18 Jun.
-- June submissions reached the owner twice each; likely the EmailJS template's To field is fixed to the owner, so visitors never got a report (inference).
-- "Unlock" panel promised the full LinkedIn Playbook PDF + 8 videos free for an email; no files configured; clashes with the PKR 999 playbook.
-- Report CTA: LinkedIn roadmap + free call only; no playbook offer, no newsletter.
-- 5-skill cap could be bypassed; validation only at the very end; progress counted position; nothing saved on refresh; brand statement pasted raw answers; Copy button relied on a browser-specific global.
+## How a visitor gets the report (24 Dec 2026 update)
+- On screen, straight after the last question.
+- **Download PDF**: a real PDF file made in the browser (vendor/jspdf.umd.min.js, jsPDF 2.5.2, MIT licence, served from this repo so no outside site is needed). If the PDF can't be made, the report downloads as a web page file instead.
+- **Send to my WhatsApp**: opens WhatsApp with a report summary. It opens the visitor's own chat if they gave their number, otherwise they pick "Message yourself". The visitor presses send; the page cannot send WhatsApp messages by itself.
+- **Email it to me**: opens the visitor's own mail app with the summary, addressed to them.
+- **Automatic email copy** (EmailJS): only works once the owner reconnects EmailJS (see below). The page no longer depends on it.
 
-Fixed:
-- Owner lead via FormSubmit AJAX (needs one-time activation email click); visitor copy via EmailJS; local copy kept in the browser.
-- Report next step: LinkedIn Engine OS Playbook PKR 999, Easypaisa Syed Ahmed Kabir Hashmi 03313506805, proof on WhatsApp 0313 2246946, refund line, PKR 4,999 strategy call, newsletter link, free WhatsApp tip. No claim of automatic delivery (untested).
-- Per-question checks, working 5-skill cap, real answered count, autosave + resume, Back from the final form.
-- Niche fit = skills + interests + keywords from written answers + type, shown as % fit with reasons; brand statement cleaned; skill gaps from the top niche; plan uses top niche's first step.
-- Brand theme navy/gold/ivory/teal, Manrope + Inter, real photo.
+## LinkedIn profile field
+Optional field on the final form. Accepts links like linkedin.com/in/name (with or without https, www or a country prefix) and saves them as https://www.linkedin.com/in/name/. It goes into the owner lead email, the report, the PDF and the "Get one free tip on WhatsApp" message. If the visitor left it blank, the tip button asks for it first.
 
-Owner actions: reconnect EmailJS Gmail service and set template To Email = {{to_email}}; activate FormSubmit after first live test; confirm the 557,655-impressions line in Q3.
-Pending (not invented): checkout page URL (CONFIG.PLAYBOOK_PAGE_URL), playbook PDF/chapters, automatic delivery.
+## Owner actions
+1. EmailJS: reconnect the Gmail service `service_jdnbsa9` (EmailJS warned on 27 Nov 2026 that it failed 3+ times), and set the template's To Email to `{{to_email}}`.
+2. FormSubmit: open the "Activate FormSubmit on https://sakhi-pk.github.io/" email (arrived 23 Dec 2026) and click Activate, or owner lead emails won't arrive.
+3. Confirm the 557,655-impressions line in question 3.
+
+## Still pending
+Checkout page URL (CONFIG.PLAYBOOK_PAGE_URL), playbook PDF delivery, automatic delivery.

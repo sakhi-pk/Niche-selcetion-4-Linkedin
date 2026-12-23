@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://sakhi-pk.github.io/Niche-selcetion-4-Linkedin/sak-hashmi.jpg">
 <meta name="theme-color" content="#101C2C">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script src="vendor/jspdf.umd.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -181,6 +182,14 @@ textarea:focus,input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(25
 .more strong{color:var(--navy);display:block;font-size:15px}
 .more span{color:var(--slate);font-size:13px}
 .actions{display:flex;gap:10px;margin:18px 0 40px;flex-wrap:wrap}
+.keep{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:14px}
+.keep .r-label{margin-bottom:4px}
+.keep p{font-size:13px;color:var(--slate);margin:0 0 10px}
+.keep-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.keep-btns .btn{font-size:14px;padding:12px 14px}
+.field-hint{font-size:12px;color:var(--slate);margin-top:4px}
+.tip-li{margin-top:10px;width:100%}
+.tip-li input{width:100%}
 .actions .btn{flex:1;min-width:180px}
 footer{font-size:12px;color:var(--slate);text-align:center;padding:24px 20px 40px}
 footer a{color:var(--navy);font-weight:600}
@@ -230,7 +239,8 @@ footer a{color:var(--navy);font-weight:600}
       <li>A personal brand statement</li>
       <li>Your skill gaps for that niche</li>
       <li>A 90-day action plan</li>
-      <li>A PDF copy to keep</li>
+      <li>A PDF copy to download and keep</li>
+      <li>One free LinkedIn profile tip on WhatsApp</li>
     </ul>
   </section>
 
@@ -239,7 +249,7 @@ footer a{color:var(--navy);font-weight:600}
     <div class="steps">
       <div class="step"><div class="step-num">1</div><div><strong>Answer 16 questions</strong><span>About you, your strengths, interests, fit and vision. Your answers save on this device as you go.</span></div></div>
       <div class="step"><div class="step-num">2</div><div><strong>See your match</strong><span>Your answers are scored against 12 niches and 7 entrepreneur types.</span></div></div>
-      <div class="step"><div class="step-num">3</div><div><strong>Get your report</strong><span>Read it on screen, save it as a PDF, and get a copy by email.</span></div></div>
+      <div class="step"><div class="step-num">3</div><div><strong>Get your report</strong><span>Read it on screen, download it as a PDF, and send a copy to your own WhatsApp or email.</span></div></div>
     </div>
   </section>
 
@@ -441,7 +451,7 @@ footer a{color:var(--navy);font-weight:600}
     <div class="gate" id="gate">
       <div class="gate-icon">★</div>
       <h2>Assessment complete</h2>
-      <p>Add your name and email to see your report now and get a copy in your inbox.</p>
+      <p>Add your details to see your report now. You can download it as a PDF and send a copy to your WhatsApp or email.</p>
       <div class="form-card">
         <label for="user-name">Full name</label>
         <input type="text" id="user-name" autocomplete="name" placeholder="Your full name">
@@ -449,6 +459,9 @@ footer a{color:var(--navy);font-weight:600}
         <input type="email" id="user-email" autocomplete="email" inputmode="email" placeholder="you@example.com">
         <label for="user-wa">WhatsApp number <span style="font-weight:400;color:var(--slate)">(optional)</span></label>
         <input type="text" id="user-wa" autocomplete="tel" inputmode="tel" placeholder="03XX XXXXXXX">
+        <label for="user-li">LinkedIn profile link <span style="font-weight:400;color:var(--slate)">(optional)</span></label>
+        <input type="url" id="user-li" autocomplete="url" inputmode="url" placeholder="linkedin.com/in/your-name">
+        <div class="field-hint">Add it to get one free tip on your profile from SAK Hashmi on WhatsApp.</div>
         <div style="margin-top:14px"><button class="btn btn-gold btn-block" id="generate-btn" onclick="generateAndSend()">Show my report →</button></div>
         <div class="status" id="status-msg"></div>
         <div class="small-print">Your report and occasional tips come from SAK Hashmi. No spam, and you can ask to stop at any time.</div>
@@ -538,7 +551,7 @@ function collect(){
   return a;
 }
 function save(){
-  try{ localStorage.setItem(STORE_KEY, JSON.stringify({cur, a:collect(), name:$('user-name').value, email:$('user-email').value, wa:$('user-wa').value, t:Date.now()})); }catch(e){}
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify({cur, a:collect(), name:$('user-name').value, email:$('user-email').value, wa:$('user-wa').value, li:$('user-li').value, t:Date.now()})); }catch(e){}
 }
 function loadSaved(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)||'null'); }catch(e){ return null; } }
 function restore(s){
@@ -551,6 +564,7 @@ function restore(s){
   if(s.name) $('user-name').value=s.name;
   if(s.email) $('user-email').value=s.email;
   if(s.wa) $('user-wa').value=s.wa;
+  if(s.li) $('user-li').value=s.li;
   cur = Math.min(Math.max(0, s.cur||0), TOTAL);
 }
 function clearSaved(){ try{localStorage.removeItem(STORE_KEY);}catch(e){} $('resume-box').classList.add('hidden'); }
@@ -634,10 +648,10 @@ document.addEventListener('change', e=>{
 });
 document.addEventListener('input', e=>{
   if(e.target.matches('textarea')){ refreshSelections(); if(textOk(e.target.value)) clearErr(e.target.closest('.slide')); save(); updateUI_progressOnly(); }
-  if(e.target.matches('#user-name,#user-email,#user-wa')) save();
+  if(e.target.matches('#user-name,#user-email,#user-wa,#user-li')) save();
 });
 function updateUI_progressOnly(){ $('prog-label').textContent = answeredCount()+' of '+TOTAL+' answered'; }
-['user-name','user-email','user-wa'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter') generateAndSend(); }));
+['user-name','user-email','user-wa','user-li'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter') generateAndSend(); }));
 
 /* ---------- report engine ---------- */
 const TYPES = {
@@ -745,6 +759,63 @@ function ansText(v){return Array.isArray(v)?v.join(', '):v;}
 
 function waLink(text){return 'https://wa.me/'+CONFIG.WHATSAPP_INTL+'?text='+encodeURIComponent(text);}
 
+/* ---------- contact details ---------- */
+// LinkedIn: accepts linkedin.com/in/name with or without https/www/country prefix. Returns '' if blank, null if invalid.
+function normLinkedIn(v){
+  v=(v||'').trim(); if(!v) return '';
+  v=v.replace(/^https?:\/\//i,'').replace(/^([a-z]{2,3}\.)?(www\.)?/i,'');
+  const m=v.match(/^linkedin\.com\/(in|company)\/([A-Za-z0-9\-_%.]{2,100})\/?(\?.*)?$/i);
+  return m ? 'https://www.linkedin.com/'+m[1].toLowerCase()+'/'+m[2]+'/' : null;
+}
+// WhatsApp: Pakistani 03XX or international with country code. Returns '' if blank, null if invalid, else digits for wa.me.
+function normWhatsApp(v){
+  v=(v||'').trim(); if(!v) return '';
+  let d=v.replace(/[^\d+]/g,'');
+  if(d.startsWith('+')) d=d.slice(1); else if(d.startsWith('00')) d=d.slice(2); else if(/^03\d{9}$/.test(d)) d='92'+d.slice(1);
+  d=d.replace(/\D/g,'');
+  return (d.length>=10 && d.length<=15) ? d : null;
+}
+function currentLinkedIn(){ const t=$('tip-li'); return normLinkedIn((t&&t.value)||$('user-li').value)||''; }
+
+function reportSummary(r,name){
+  return `My StrengthMap report (by SAK Hashmi)
+Name: ${name}
+Entrepreneur type: ${r.eType.label}
+Top niches:
+${r.ranked.map((n,i)=>`${i+1}. ${n.name} (${n.fit}% fit)`).join('\n')}
+
+Brand statement: "${r.brand1}"
+Headline: ${r.brand2}
+
+First step: ${r.ranked[0].step}
+
+Take StrengthMap: ${CONFIG.SELF_URL}`;
+}
+function selfWaLink(r,name){
+  const own = normWhatsApp($('user-wa').value);
+  return 'https://wa.me/'+(own||'')+'?text='+encodeURIComponent(reportSummary(r,name));
+}
+function selfMailLink(r,name,email){
+  const body = reportSummary(r,name)+'\n\nFor the full report with your 90-day plan, use "Download PDF" on the StrengthMap page.';
+  return 'mailto:'+encodeURIComponent(email).replace(/%40/g,'@')+'?subject='+encodeURIComponent('My StrengthMap report')+'&body='+encodeURIComponent(body);
+}
+function tipMessage(r,name,li){
+  return `Assalam o Alaikum SAK Hashmi, I took StrengthMap.\nName: ${name}\nType: ${r.eType.label}\nTop niche: ${r.ranked[0].name} (${r.ranked[0].fit}% fit)\nMy LinkedIn profile: ${li}\nPlease share one tip for my LinkedIn profile.`;
+}
+function sendTip(){
+  if(!lastReport) return;
+  const li=currentLinkedIn(), box=$('tip-box'), err=$('tip-err');
+  if(!li){
+    box.classList.remove('hidden');
+    const t=$('tip-li'); const bad = t.value.trim() && normLinkedIn(t.value)===null;
+    err.textContent = bad ? 'That doesn\'t look like a LinkedIn profile link. It should look like linkedin.com/in/your-name.' : 'Paste your LinkedIn profile link first, so SAK Hashmi can look at your profile.';
+    err.classList.add('show'); t.focus(); return;
+  }
+  err.classList.remove('show');
+  $('user-li').value = li; save();
+  window.open(waLink(tipMessage(lastReport,$('user-name').value.trim(),li)),'_blank','noopener');
+}
+
 function renderReport(r,name){
   const {eType,ranked,scores,brand1,brand2,skills,missing,blockerInsight,plan,a} = r;
   const first = name ? esc(name.split(' ')[0]) : '';
@@ -752,7 +823,6 @@ function renderReport(r,name){
   const scoreRow = (v,l)=>`<div class="score-row"><div>${l}</div><div class="score-track"><div style="width:${v}%"></div></div><div class="score-num">${v}/100</div></div>`;
   const nicheCard = (n,i)=>`<div class="niche"><div class="niche-top"><div class="niche-name">${i+1}. ${esc(n.name)}</div><div class="fit">${n.fit}% fit</div></div><div class="fit-bar"><div style="width:${n.fit}%"></div></div><div class="tags"><span class="tag">Income range: ${n.income}</span><span class="tag">Difficulty: ${n.diff}</span></div><div class="niche-why">${esc(n.why)}</div><div class="niche-step"><strong>First step:</strong> ${esc(n.step)}</div></div>`;
   const month = (t,items)=>`<div class="month"><strong>${t}</strong><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`;
-  const waResult = waLink(`Assalam o Alaikum SAK Hashmi, I took StrengthMap.\nName: ${name}\nType: ${eType.label}\nTop niche: ${top.name} (${top.fit}% fit)\nPlease share one tip for my LinkedIn profile.`);
   const waPay = waLink(`Assalam o Alaikum SAK Hashmi, I want the ${CONFIG.PLAYBOOK_NAME} (${CONFIG.PLAYBOOK_PRICE}).\nName: ${name}\nMy StrengthMap niche: ${top.name}\nI am sending my Easypaisa payment screenshot here.`);
   const waCall = waLink(`Assalam o Alaikum SAK Hashmi, I'm interested in the strategy call upgrade (${CONFIG.CALL_PRICE}).\nName: ${name}\nMy StrengthMap niche: ${top.name}`);
   const buyBtn = CONFIG.PLAYBOOK_PAGE_URL
@@ -764,6 +834,17 @@ function renderReport(r,name){
     <h2>Your StrengthMap report${first?', '+first:''}</h2>
     <p>Based on your 16 answers · ${new Date().toLocaleDateString()}</p>
     <div class="type-badge">${esc(eType.label)} · ${esc(top.name)}</div>
+  </div>
+
+  <div class="keep" id="keep-card">
+    <div class="r-label">Keep your report</div>
+    <p>Download the full report, or send a summary to your own WhatsApp or email.</p>
+    <div class="keep-btns">
+      <button class="btn btn-gold" onclick="downloadPDF()">Download PDF</button>
+      <a class="btn btn-teal" href="${selfWaLink(r,name)}" target="_blank" rel="noopener">Send to my WhatsApp</a>
+      <a class="btn btn-navy" href="${selfMailLink(r,name,r.email||'')}">Email it to me</a>
+    </div>
+    <p style="margin:10px 0 0;font-size:12px">${normWhatsApp($('user-wa').value) ? 'WhatsApp opens your own chat with the summary ready. Press send to keep it.' : 'WhatsApp opens with the summary ready. Choose your own chat ("Message yourself") and press send.'}</p>
   </div>
 
   <div class="r-card"><div class="r-label">Your entrepreneur type</div><div class="r-title">${esc(eType.label)}</div>
@@ -805,7 +886,8 @@ function renderReport(r,name){
   </div>
 
   <div class="more-steps">
-    <div class="more"><div><strong>Get one free tip on WhatsApp</strong><span>Send your result to SAK Hashmi and get one tip for your profile.</span></div><a class="btn btn-teal" href="${waResult}" target="_blank" rel="noopener">Send my result</a></div>
+    <div class="more"><div><strong>Get one free tip on WhatsApp</strong><span>Send your result and LinkedIn profile to SAK Hashmi and get one tip for your profile.</span></div><button class="btn btn-teal" onclick="sendTip()">Send my result</button>
+      <div class="tip-li ${currentLinkedIn()?'hidden':''}" id="tip-box"><label for="tip-li" style="font-size:13px;font-weight:600;color:var(--navy)">Your LinkedIn profile link</label><input type="url" id="tip-li" inputmode="url" placeholder="linkedin.com/in/your-name" value="${esc($('user-li').value)}"><div class="field-err" id="tip-err" role="alert"></div></div></div>
     <div class="more"><div><strong>Read Prompt Engineering First</strong><span>SAK Hashmi's LinkedIn newsletter on AI, prompts and growth.</span></div><a class="btn btn-navy" href="${CONFIG.NEWSLETTER_URL}" target="_blank" rel="noopener">Subscribe free</a></div>
   </div>
 
@@ -814,7 +896,7 @@ function renderReport(r,name){
   </details>
 
   <div class="actions">
-    <button class="btn btn-navy" onclick="downloadPDF()">Save as PDF</button>
+    <button class="btn btn-navy" onclick="downloadPDF()">Download PDF</button>
     <button class="btn btn-outline" onclick="copyReport(this)">Copy report text</button>
   </div>`;
 }
@@ -823,7 +905,7 @@ function reportText(r,name,email){
   const s=r.scores, a=r.a;
   return `STRENGTHMAP REPORT · SAK Hashmi
 Name: ${name}
-Email: ${email}
+Email: ${email}${r.linkedin?'\nLinkedIn: '+r.linkedin:''}
 Date: ${new Date().toLocaleDateString()}
 
 ENTREPRENEUR TYPE: ${r.eType.label}
@@ -873,7 +955,7 @@ async function captureLead(lead){
     const res = await fetch(CONFIG.FORMSUBMIT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
       _subject:'New StrengthMap lead: '+lead.name+' · '+lead.top_niche,
       _template:'table', _captcha:'false', _replyto:lead.email,
-      name:lead.name, email:lead.email, whatsapp:lead.whatsapp||'not given',
+      name:lead.name, email:lead.email, whatsapp:lead.whatsapp||'not given', linkedin:lead.linkedin||'not given',
       entrepreneur_type:lead.type, top_niche:lead.top_niche, fit:lead.fit+'%',
       niches_2_to_5:lead.others, submitted_at:lead.at, report:lead.report
     })});
@@ -898,19 +980,23 @@ function setStatus(cls,html){ const s=$('status-msg'); s.className='status show 
 
 async function generateAndSend(){
   const name=$('user-name').value.trim(), email=$('user-email').value.trim(), wa=$('user-wa').value.trim();
+  const li=normLinkedIn($('user-li').value), waNorm=normWhatsApp(wa);
   if(name.length<2 || isJunk(name)){ setStatus('err','Please enter your full name.'); $('user-name').focus(); return; }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ setStatus('err','Please enter a valid email address.'); $('user-email').focus(); return; }
+  if(waNorm===null){ setStatus('err','Please enter a WhatsApp number like 0313 1234567 or +92 313 1234567, or leave it blank.'); $('user-wa').focus(); return; }
+  if(li===null){ setStatus('err','Please paste your LinkedIn profile link, like linkedin.com/in/your-name, or leave it blank.'); $('user-li').focus(); return; }
+  if(li) $('user-li').value=li;
   for(let i=0;i<TOTAL;i++){ if(!validateSlide(i)){ cur=i; updateUI(); return; } }
 
   const btn=$('generate-btn'); btn.disabled=true;
   setStatus('info','<span class="spinner"></span>Building your report...');
   const a = collect();
-  const r = generateReport(a); lastReport = r;
+  const r = generateReport(a); r.email=email; r.linkedin=li; lastReport = r;
   currentReportText = reportText(r,name,email);
   save();
 
   const [lead, mail] = await Promise.all([
-    captureLead({name,email,whatsapp:wa,type:r.eType.label,top_niche:r.ranked[0].name,fit:r.ranked[0].fit,others:r.ranked.slice(1).map(n=>n.name+' ('+n.fit+'%)').join(', '),at:new Date().toISOString(),report:currentReportText.slice(0,6000)}),
+    captureLead({name,email,whatsapp:wa,linkedin:li,type:r.eType.label,top_niche:r.ranked[0].name,fit:r.ranked[0].fit,others:r.ranked.slice(1).map(n=>n.name+' ('+n.fit+'%)').join(', '),at:new Date().toISOString(),report:currentReportText.slice(0,6000)}),
     emailReport(name,email,currentReportText)
   ]);
 
@@ -919,8 +1005,8 @@ async function generateAndSend(){
   const note=document.createElement('div'); note.className='status show '+(mail.ok?'ok':'info');
   note.style.marginBottom='12px';
   note.textContent = mail.preview ? 'Preview mode: nothing was sent. On the live page, a copy of this report goes to '+email+'.'
-    : mail.ok ? 'A copy of this report is on its way to '+email+'. Check your spam folder if you don\'t see it.'
-    : 'We couldn\'t email your report just now. Save it with the PDF button below, or send your result on WhatsApp.';
+    : mail.ok ? 'A copy of this report is on its way to '+email+'. Check your spam folder if you don\'t see it. You can also download it below.'
+    : 'Your report is ready. Use Download PDF below to keep it, or send it to your own WhatsApp or email.';
   rep.prepend(note);
   window.scrollTo({top:0,behavior:'smooth'});
   btn.disabled=false;
@@ -930,15 +1016,84 @@ async function generateAndSend(){
 function copyText(t,btn){ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1500);}).catch(()=>{prompt('Copy this:',t);}); }
 function copyReport(btn){ copyText(currentReportText||'Complete the assessment first.', btn); }
 
+/* ---------- download ---------- */
+function fileName(ext){ const n=($('user-name').value.trim().split(/\s+/)[0]||'').replace(/[^A-Za-z0-9]/g,''); return 'StrengthMap-Report'+(n?'-'+n:'')+'.'+ext; }
+function saveBlob(blob,name){
+  const url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url; a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },4000);
+}
+// Standard PDF fonts only cover Western characters, so other characters are swapped for safe ones.
+function pdfSafe(t){
+  return String(t==null?'':t).replace(/[\u2010-\u2015]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"')
+    .replace(/\u2026/g,'...').replace(/[\u2022\u00B7]/g,'-').replace(/[\u2192\u2713]/g,'').replace(/[^\x09\x0A\x0D\x20-\x7E\u00A0-\u00FF]/g,'');
+}
+function buildPDF(r,name,email){
+  const J=window.jspdf.jsPDF, doc=new J({unit:'mm',format:'a4'});
+  const W=210, M=16, CW=W-2*M, BOTTOM=280; let y=18;
+  const navy=[16,28,44], gold=[217,173,85], slate=[102,112,133], ink=[32,41,54];
+  const need=h=>{ if(y+h>BOTTOM){ doc.addPage(); y=18; } };
+  const text=(t,{size=10.5,style='normal',color=ink,indent=0,gap=1.5}={})=>{
+    doc.setFont('helvetica',style); doc.setFontSize(size); doc.setTextColor(...color);
+    const lh=size*0.42; doc.splitTextToSize(pdfSafe(t),CW-indent).forEach(l=>{ need(lh); doc.text(l,M+indent,y); y+=lh; }); y+=gap;
+  };
+  const h2=t=>{ need(14); y+=3; text(t,{size:13,style:'bold',color:navy,gap:0}); doc.setDrawColor(...gold); doc.setLineWidth(0.6); doc.line(M,y,M+CW,y); y+=4; };
+  const bullet=t=>{ doc.setFont('helvetica','normal'); doc.setFontSize(10.5); const lines=doc.splitTextToSize(pdfSafe(t),CW-6); need(4.4); doc.setTextColor(...gold); doc.text('-',M+1,y); doc.setTextColor(...ink); lines.forEach(l=>{ need(4.4); doc.text(l,M+6,y); y+=4.4; }); y+=0.8; };
+
+  doc.setFillColor(...navy); doc.rect(0,0,W,30,'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(19); doc.setTextColor(247,245,239); doc.text('StrengthMap Report',M,15);
+  doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...gold);
+  doc.text(pdfSafe('by SAK Hashmi  |  SAK Coaching & Tecno Zone Softwares'),M,23); y=40;
+  text(name,{size:12,style:'bold',color:navy,gap:0.5});
+  text([email,r.linkedin,new Date().toLocaleDateString()].filter(Boolean).join('  |  '),{size:9.5,color:slate,gap:3});
+
+  h2('Your entrepreneur type: '+r.eType.label); text(r.eType.desc); text('Business model that suits you: '+r.eType.model,{style:'bold'});
+  h2('Your top 5 niches');
+  r.ranked.forEach((n,i)=>{ text((i+1)+'. '+n.name+'  ('+n.fit+'% fit)',{style:'bold',color:navy,gap:0.5}); text('Income range: '+n.income+'  |  Difficulty: '+n.diff,{size:9.5,color:slate,gap:0.5}); text(n.why,{gap:0.5}); text('First step: '+n.step,{gap:3}); });
+  text('Fit is how closely your answers match each niche. Income ranges are broad illustrations, not guarantees.',{size:9,color:slate});
+  h2('Your personal brand statement'); text('"'+r.brand1+'"',{style:'bold',color:navy}); text(r.brand2,{style:'bold',color:navy});
+  text('Use the first line in your LinkedIn About section and the second as your headline, then edit them in your own voice.',{size:9,color:slate});
+  h2('Skill gap for '+r.ranked[0].name); text('Strengths you already have:',{style:'bold',gap:0.5}); r.skills.forEach(bullet);
+  text('Skills to build next:',{style:'bold',gap:0.5}); (r.missing.length?r.missing:['You already cover the core skills for this niche. Focus on visibility and proof.']).forEach(bullet);
+  text(r.blockerInsight,{style:'italic'});
+  h2('Your 90-day plan'); [['Month 1: Foundation','m1'],['Month 2: Build','m2'],['Month 3: Launch','m3']].forEach(([t,k])=>{ text(t,{style:'bold',color:navy,gap:0.5}); r.plan[k].forEach(bullet); y+=1.5; });
+  h2('Your scorecard'); [['Niche clarity','clarity'],['Skill readiness','skill'],['Readiness to start','ready'],['Personal brand','brand'],['Type and niche fit','focus']].forEach(([l,k])=>{
+    need(7); doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(...ink); doc.text(l,M,y);
+    doc.setFillColor(236,232,222); doc.rect(M+48,y-3,90,3.5,'F'); doc.setFillColor(...gold); doc.rect(M+48,y-3,90*r.scores[k]/100,3.5,'F');
+    doc.text(r.scores[k]+'/100',M+142,y); y+=6.5; });
+  text('These are indicators calculated from your own answers, not measured results.',{size:9,color:slate});
+  h2('Your next step'); text(CONFIG.PLAYBOOK_NAME+': '+CONFIG.PLAYBOOK_PRICE,{style:'bold',color:navy});
+  text('Pay by Easypaisa to '+CONFIG.EASYPAISA_NAME+', '+CONFIG.EASYPAISA_NUMBER+'. Send payment proof on WhatsApp: '+CONFIG.WHATSAPP_LOCAL+'.');
+  text('You receive the playbook after your payment is verified. '+CONFIG.REFUND_POLICY,{size:9.5,color:slate});
+  text('Want it done with you? One-to-one strategy call: '+CONFIG.CALL_PRICE+'.');
+  text('Free tip: send your result and LinkedIn profile to SAK Hashmi on WhatsApp ('+CONFIG.WHATSAPP_LOCAL+') for one tip on your profile.');
+  text('Newsletter, Prompt Engineering First: '+CONFIG.NEWSLETTER_URL,{size:9.5});
+  h2('Your answers'); ANSWER_LABELS.filter(([k])=>r.a[k]).forEach(([k,l])=>{ text(l,{size:8.5,style:'bold',color:slate,gap:0.3}); text(ansText(r.a[k]),{size:10,gap:2}); });
+
+  const pages=doc.getNumberOfPages();
+  for(let p=1;p<=pages;p++){ doc.setPage(p); doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(...slate);
+    doc.text(pdfSafe('StrengthMap by SAK Hashmi  |  '+CONFIG.SELF_URL),M,290); doc.text('Page '+p+' of '+pages,W-M,290,{align:'right'}); }
+  return doc;
+}
 function downloadPDF(){
   if(!lastReport) return;
+  const name=$('user-name').value.trim(), email=$('user-email').value.trim();
+  try{
+    if(!window.jspdf || !window.jspdf.jsPDF) throw new Error('PDF library not loaded');
+    buildPDF(lastReport,name,email).save(fileName('pdf'));
+  }catch(e){
+    console.warn('PDF download failed, saving the report as a web page instead.', e);
+    saveBlob(new Blob([reportHTML()],{type:'text/html'}), fileName('html'));
+  }
+}
+function reportHTML(){
   const r=lastReport, name=$('user-name').value.trim(), email=$('user-email').value.trim();
   const css=`body{font-family:Arial,sans-serif;color:#202936;max-width:760px;margin:0 auto;padding:28px;font-size:13px;line-height:1.55}
   h1{font-size:22px;color:#101C2C;margin:0 0 4px}h2{font-size:15px;color:#101C2C;border-bottom:2px solid #D9AD55;padding-bottom:4px;margin:20px 0 8px}
   .muted{color:#667085}.niche{border:1px solid #E4E0D5;border-radius:8px;padding:10px;margin:8px 0}.brand{background:#F6EBD3;border-left:3px solid #D9AD55;padding:10px;margin:6px 0;font-weight:bold}
   ul{padding-left:18px}.ans{border-bottom:1px solid #E4E0D5;padding:5px 0}.q{font-size:11px;font-weight:bold;color:#667085;text-transform:uppercase}`;
   const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>StrengthMap Report · ${esc(name)}</title><style>${css}</style></head><body>
-  <h1>StrengthMap Report</h1><div class="muted">${esc(name)} · ${esc(email)} · ${new Date().toLocaleDateString()} · by SAK Hashmi</div>
+  <h1>StrengthMap Report</h1><div class="muted">${esc(name)} · ${esc(email)}${r.linkedin?' · '+esc(r.linkedin):''} · ${new Date().toLocaleDateString()} · by SAK Hashmi</div>
   <h2>Entrepreneur type: ${esc(r.eType.label)}</h2><p>${esc(r.eType.desc)}</p><p><b>Business model that suits you:</b> ${esc(r.eType.model)}</p>
   <h2>Top 5 niches</h2>${r.ranked.map((n,i)=>`<div class="niche"><b>${i+1}. ${esc(n.name)}</b> · ${n.fit}% fit · ${n.income} · ${n.diff}<br><span class="muted">${esc(n.why)}</span><br><b>First step:</b> ${esc(n.step)}</div>`).join('')}
   <h2>Personal brand statement</h2><div class="brand">"${esc(r.brand1)}"</div><div class="brand">${esc(r.brand2)}</div>
@@ -948,9 +1103,7 @@ function downloadPDF(){
   <h2>Your next step</h2><p><b>${esc(CONFIG.PLAYBOOK_NAME)}: ${CONFIG.PLAYBOOK_PRICE}.</b> Easypaisa: ${esc(CONFIG.EASYPAISA_NAME)}, ${CONFIG.EASYPAISA_NUMBER}. Send payment proof on WhatsApp: ${CONFIG.WHATSAPP_LOCAL}. You receive the playbook after your payment is verified. ${esc(CONFIG.REFUND_POLICY)}<br>Strategy call upgrade: ${CONFIG.CALL_PRICE}.<br>Newsletter, Prompt Engineering First: ${esc(CONFIG.NEWSLETTER_URL)}</p>
   <h2>Your answers</h2>${ANSWER_LABELS.filter(([k])=>r.a[k]).map(([k,l])=>`<div class="ans"><div class="q">${l}</div>${esc(ansText(r.a[k]))}</div>`).join('')}
   <p class="muted" style="text-align:center;margin-top:24px">StrengthMap by SAK Hashmi · SAK Coaching &amp; Tecno Zone Softwares</p></body></html>`;
-  const w=window.open('','_blank');
-  if(!w){ window.print(); return; }
-  w.document.write(html); w.document.close(); setTimeout(()=>{try{w.print();}catch(e){}},500);
+  return html;
 }
 </script>
 </body>
